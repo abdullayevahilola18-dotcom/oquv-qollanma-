@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobil Ilovalar Yaratish — Elektron O'quv Qo'llanma</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d1117;
+  --bg2: #161b22;
+  --bg3: #1c2330;
+  --card: #1e2736;
+  --border: #2d3748;
+  --accent: #4f8ef7;
+  --accent2: #7c5cfc;
+  --accent3: #00d2a8;
+  --accent4: #f77b4f;
+  --text: #e2e8f0;
+  --text2: #94a3b8;
+  --text3: #64748b;
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --radius: 14px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* SIDEBAR */
+#sidebar {
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  width: 280px;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease;
+  overflow-y: auto;
+}
+#sidebar::-webkit-scrollbar { width: 4px; }
+#sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+.sidebar-logo {
+  padding: 22px 20px 16px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.sidebar-logo .logo-icon {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 10px;
+}
+.sidebar-logo h2 {
+  font-size: 13px; font-weight: 800;
+  color: var(--text); line-height: 1.4;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.sidebar-logo p {
+  font-size: 11px; color: var(--text3);
+  margin-top: 3px;
+}
+.nav-section {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+.nav-section-label {
+  font-size: 10px; font-weight: 800;
+  color: var(--text3); text-transform: uppercase;
+  letter-spacing: 1px; padding: 8px 20px 4px;
+}
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 13px; font-weight: 600;
+  color: var(--text2);
+  border-left: 3px solid transparent;
+}
+.nav-item:hover { background: var(--bg3); color: var(--text); }
+.nav-item.active {
+  background: rgba(79,142,247,0.1);
+  border-left-color: var(--accent);
+  color: var(--accent);
+}
+.nav-item .nav-num {
+  width: 22px; height: 22px;
+  background: var(--bg3); border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-family: 'Space Mono', monospace;
+  flex-shrink: 0;
+}
+.nav-item.active .nav-num { background: rgba(79,142,247,0.2); color: var(--accent); }
+.nav-progress {
+  padding: 16px 20px;
+  flex-shrink: 0;
+}
+.progress-label {
+  display: flex; justify-content: space-between;
+  font-size: 11px; color: var(--text3); margin-bottom: 8px;
+}
+.progress-bar {
+  height: 6px; background: var(--border); border-radius: 3px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  border-radius: 3px;
+  transition: width 0.6s ease;
+}
+
+/* MAIN */
+#main {
+  margin-left: 280px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TOP BAR */
+#topbar {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(13,17,23,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 32px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px;
+}
+.topbar-title {
+  font-size: 15px; font-weight: 700; color: var(--text);
+}
+.topbar-actions {
+  display: flex; align-items: center; gap: 10px;
+}
+.btn {
+  padding: 8px 16px; border-radius: 8px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px; font-weight: 700;
+  cursor: pointer; border: none; transition: all 0.2s;
+  display: flex; align-items: center; gap: 6px;
+}
+.btn-primary { background: var(--accent); color: #fff; }
+.btn-primary:hover { background: #3a7ce8; transform: translateY(-1px); }
+.btn-ghost {
+  background: var(--bg3); color: var(--text2);
+  border: 1px solid var(--border);
+}
+.btn-ghost:hover { background: var(--card); color: var(--text); }
+.btn-success { background: var(--success); color: #fff; }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-outline {
+  background: transparent; color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.btn-outline:hover { background: rgba(79,142,247,0.1); }
+#menu-toggle {
+  display: none; background: var(--bg3);
+  border: 1px solid var(--border); color: var(--text);
+  width: 38px; height: 38px; border-radius: 8px;
+  font-size: 18px; cursor: pointer; align-items: center; justify-content: center;
+}
+
+/* PAGE CONTENT */
+.page {
+  display: none;
+  padding: 40px 40px 60px;
+  max-width: 960px;
+  width: 100%;
+  animation: fadeIn 0.35s ease;
+}
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
+
+/* HOME PAGE */
+.hero {
+  background: linear-gradient(135deg, #0f1f3d 0%, #1a1040 50%, #0d2818 100%);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 48px 44px;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -80px; right: -80px;
+  width: 320px; height: 320px;
+  background: radial-gradient(circle, rgba(79,142,247,0.15) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero::after {
+  content: '';
+  position: absolute; bottom: -60px; left: 40px;
+  width: 240px; height: 240px;
+  background: radial-gradient(circle, rgba(124,92,252,0.12) 0%, transparent 70%);
+  border-radius: 50%;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(79,142,247,0.15); color: var(--accent);
+  border: 1px solid rgba(79,142,247,0.3);
+  border-radius: 20px; padding: 5px 14px;
+  font-size: 12px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-size: 34px; font-weight: 900;
+  line-height: 1.25; margin-bottom: 14px;
+  background: linear-gradient(135deg, #fff 30%, var(--accent) 70%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero p {
+  font-size: 15px; color: var(--text2);
+  line-height: 1.7; max-width: 560px; margin-bottom: 28px;
+}
+.hero-meta {
+  display: flex; flex-wrap: wrap; gap: 20px;
+  margin-bottom: 28px;
+}
+.hero-meta-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; color: var(--text2);
+}
+.hero-meta-item span:first-child {
+  font-size: 16px;
+}
+.hero-meta-item strong { color: var(--text); }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.stat-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+}
+.stat-card .stat-icon {
+  font-size: 28px; margin-bottom: 8px;
+}
+.stat-card .stat-num {
+  font-size: 26px; font-weight: 900;
+  font-family: 'Space Mono', monospace;
+  color: var(--accent);
+}
+.stat-card .stat-label {
+  font-size: 12px; color: var(--text3); margin-top: 4px;
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.topic-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  cursor: pointer;
+  transition: all 0.25s;
+  position: relative;
+  overflow: hidden;
+}
+.topic-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.topic-card:hover::before { transform: scaleX(1); }
+.topic-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 28px rgba(79,142,247,0.15);
+}
+.topic-card .topic-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; color: var(--accent);
+  font-weight: 700; margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+.topic-card h3 { font-size: 14px; font-weight: 800; margin-bottom: 8px; line-height: 1.4; }
+.badge {
+  font-size: 10px; font-weight: 700;
+  padding: 3px 8px; border-radius: 20px;
+  text-transform: uppercase; letter-spacing: 0.3px;
+}
+.badge-blue { background: rgba(79,142,247,0.15); color: var(--accent); }
+.badge-purple { background: rgba(124,92,252,0.15); color: var(--accent2); }
+.badge-green { background: rgba(0,210,168,0.15); color: var(--accent3); }
+.badge-orange { background: rgba(247,123,79,0.15); color: var(--accent4); }
+
+/* SECTION: KIRISH, ADABIYOTLAR, MUALLIF */
+.section-header {
+  margin-bottom: 28px;
+}
+.section-header h2 {
+  font-size: 26px; font-weight: 900;
+  margin-bottom: 8px;
+  background: linear-gradient(90deg, var(--text), var(--accent));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.section-header p { font-size: 14px; color: var(--text3); }
+.divider { height: 1px; background: var(--border); margin: 24px 0; }
+
+.content-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  margin-bottom: 20px;
+}
+.content-card h3 {
+  font-size: 17px; font-weight: 800;
+  margin-bottom: 14px; color: var(--accent);
+  display: flex; align-items: center; gap: 8px;
+}
+.content-card p, .content-card li {
+  font-size: 14px; line-height: 1.8; color: var(--text2); margin-bottom: 8px;
+}
+.content-card ul { padding-left: 20px; }
+.content-card li { margin-bottom: 6px; }
+
+/* MAVZU PAGE */
+.mavzu-header {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 32px;
+  margin-bottom: 24px;
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 20px;
+}
+.mavzu-header-info h2 {
+  font-size: 22px; font-weight: 900; margin-bottom: 8px;
+}
+.mavzu-header-info p {
+  font-size: 14px; color: var(--text3); margin-bottom: 12px;
+}
+.mavzu-actions { display: flex; gap: 8px; flex-wrap: wrap; flex-shrink: 0; }
+.tabs {
+  display: flex; gap: 4px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 24px;
+}
+.tab {
+  flex: 1; padding: 9px 12px;
+  border-radius: 7px;
+  border: none; background: transparent;
+  cursor: pointer; font-family: 'Nunito', sans-serif;
+  font-size: 13px; font-weight: 700;
+  color: var(--text3); transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.tab.active { background: var(--card); color: var(--text); }
+.tab:hover:not(.active) { color: var(--text); }
+.tab-content { display: none; }
+.tab-content.active { display: block; animation: fadeIn 0.25s ease; }
+
+/* NAZARIYA */
+.nazariya-section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.nazariya-toggle {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 24px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.nazariya-toggle:hover { background: rgba(79,142,247,0.05); }
+.nazariya-toggle h4 { font-size: 15px; font-weight: 800; display: flex; align-items: center; gap: 10px; }
+.nazariya-toggle .arrow {
+  font-size: 12px; color: var(--text3); transition: transform 0.3s;
+}
+.nazariya-toggle.open .arrow { transform: rotate(180deg); }
+.nazariya-body {
+  display: none; padding: 0 24px 22px;
+  border-top: 1px solid var(--border);
+}
+.nazariya-body.open { display: block; animation: fadeIn 0.2s ease; }
+.nazariya-body p, .nazariya-body li {
+  font-size: 14px; line-height: 1.8; color: var(--text2); margin-bottom: 8px;
+}
+.nazariya-body ul { padding-left: 20px; }
+.code-block {
+  background: #0d1117;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin: 14px 0;
+  overflow-x: auto;
+  position: relative;
+}
+.code-block pre {
+  font-family: 'Space Mono', monospace;
+  font-size: 12px; color: #a8d8a8;
+  line-height: 1.7; white-space: pre-wrap;
+}
+.code-lang {
+  position: absolute; top: 10px; right: 14px;
+  font-size: 10px; color: var(--text3);
+  font-family: 'Space Mono', monospace;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+
+/* AMALIY */
+.amaliy-task {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 14px;
+}
+.amaliy-task .task-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.amaliy-task .task-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; color: var(--accent4);
+  font-weight: 700;
+}
+.amaliy-task h4 { font-size: 15px; font-weight: 800; margin-bottom: 8px; }
+.amaliy-task p { font-size: 13px; color: var(--text2); line-height: 1.7; }
+.difficulty {
+  display: flex; align-items: center; gap: 4px;
+}
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); }
+.dot.filled { background: var(--accent4); }
+
+/* TEST */
+.test-info {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 16px;
+}
+.test-info-item {
+  text-align: center; flex: 1;
+}
+.test-info-item .tval {
+  font-size: 22px; font-weight: 900;
+  font-family: 'Space Mono', monospace;
+  color: var(--accent);
+}
+.test-info-item .tlabel {
+  font-size: 11px; color: var(--text3); margin-top: 2px;
+}
+.test-divider { width: 1px; height: 40px; background: var(--border); }
+.question-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 14px;
+}
+.question-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 11px; color: var(--accent2);
+  font-weight: 700; margin-bottom: 10px;
+}
+.question-text { font-size: 15px; font-weight: 700; margin-bottom: 16px; line-height: 1.5; }
+.options { display: flex; flex-direction: column; gap: 8px; }
+.option {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px 16px;
+  background: var(--bg2);
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 13px;
+}
+.option:hover { border-color: var(--accent); background: rgba(79,142,247,0.05); }
+.option.selected { border-color: var(--accent); background: rgba(79,142,247,0.1); }
+.option.correct { border-color: var(--success); background: rgba(16,185,129,0.1); color: var(--success); }
+.option.wrong { border-color: var(--danger); background: rgba(239,68,68,0.1); color: var(--danger); }
+.option-letter {
+  width: 24px; height: 24px;
+  border-radius: 6px; background: var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 800;
+  font-family: 'Space Mono', monospace;
+  flex-shrink: 0;
+}
+.option.selected .option-letter { background: var(--accent); color: #fff; }
+.option.correct .option-letter { background: var(--success); color: #fff; }
+.option.wrong .option-letter { background: var(--danger); color: #fff; }
+.test-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-top: 24px;
+}
+.result-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 36px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+.result-score {
+  font-size: 64px; font-weight: 900;
+  font-family: 'Space Mono', monospace;
+  margin: 16px 0 8px;
+}
+.result-score.excellent { color: var(--success); }
+.result-score.good { color: var(--accent); }
+.result-score.fail { color: var(--danger); }
+.result-label { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+.result-sub { font-size: 13px; color: var(--text3); }
+.result-detail {
+  display: flex; justify-content: center; gap: 24px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+.result-detail-item { text-align: center; }
+.result-detail-item .rv {
+  font-size: 20px; font-weight: 900; font-family: 'Space Mono', monospace;
+}
+.result-detail-item .rl { font-size: 11px; color: var(--text3); }
+
+/* VIDEO */
+.video-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 14px;
+}
+.video-thumb {
+  background: #000;
+  height: 180px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  position: relative;
+}
+.video-thumb img {
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0.7;
+}
+.play-btn {
+  position: absolute;
+  width: 54px; height: 54px;
+  background: rgba(255,255,255,0.95);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  transition: transform 0.2s;
+}
+.video-thumb:hover .play-btn { transform: scale(1.1); }
+.video-info { padding: 16px 18px; }
+.video-info h4 { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+.video-info p { font-size: 12px; color: var(--text3); }
+.video-info a {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 10px;
+  color: var(--accent); font-size: 13px; font-weight: 700;
+  text-decoration: none;
+}
+.video-info a:hover { text-decoration: underline; }
+
+/* MUALLIF */
+.author-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.author-avatar {
+  width: 80px; height: 80px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px;
+  margin: 0 auto 16px;
+}
+.author-card h3 { font-size: 18px; font-weight: 900; margin-bottom: 4px; }
+.author-card .role { font-size: 13px; color: var(--text3); margin-bottom: 16px; }
+.author-tags { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+
+/* ADABIYOT */
+.ref-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-bottom: 10px;
+}
+.ref-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 13px; font-weight: 700;
+  color: var(--accent); min-width: 28px;
+}
+.ref-item p { font-size: 13px; line-height: 1.6; color: var(--text2); }
+
+/* NOTIFICATION */
+.toast {
+  position: fixed;
+  bottom: 24px; right: 24px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  font-size: 13px; font-weight: 700;
+  display: flex; align-items: center; gap: 10px;
+  z-index: 999;
+  animation: slideUp 0.3s ease;
+  box-shadow: var(--shadow);
+  max-width: 320px;
+}
+@keyframes slideUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+.toast.success { border-color: var(--success); color: var(--success); }
+.toast.info { border-color: var(--accent); color: var(--accent); }
+
+/* SEARCH */
+.search-wrap {
+  position: relative;
+  margin-bottom: 20px;
+}
+.search-wrap input {
+  width: 100%; padding: 11px 16px 11px 44px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.search-wrap input:focus { border-color: var(--accent); }
+.search-wrap .search-icon {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  font-size: 16px; color: var(--text3);
+}
+
+/* MOBILE */
+@media (max-width: 900px) {
+  #sidebar {
+    transform: translateX(-100%);
+  }
+  #sidebar.open {
+    transform: translateX(0);
+  }
+  #main { margin-left: 0; }
+  #menu-toggle { display: flex; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .topic-grid { grid-template-columns: repeat(2, 1fr); }
+  .page { padding: 20px 20px 40px; }
+  .hero { padding: 28px 24px; }
+  .hero h1 { font-size: 24px; }
+  .mavzu-header { flex-direction: column; }
+  .topbar-title { font-size: 13px; }
+}
+@media (max-width: 550px) {
+  .topic-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .tabs { flex-wrap: wrap; }
+}
+
+/* OVERLAY */
+#overlay {
+  display: none; position: fixed;
+  inset: 0; background: rgba(0,0,0,0.5);
+  z-index: 99;
+}
+#overlay.show { display: block; }
+</style>
+</head>
+<body>
+
+<!-- OVERLAY -->
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-icon">📱</div>
+    <h2>Mobil Ilovalar Yaratish</h2>
+    <p>Elektron O'quv Qo'llanma</p>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Asosiy</div>
+    <div class="nav-item active" onclick="showPage('home')">
+      <span>🏠</span> <span>Bosh sahifa</span>
+    </div>
+    <div class="nav-item" onclick="showPage('kirish')">
+      <span>📘</span> <span>Kirish</span>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Mavzular (9 ta)</div>
+    <div class="nav-item" onclick="showMavzu(1)">
+      <span class="nav-num">01</span>
+      <span>Android asoslari</span>
+    </div>
+    <div class="nav-item" onclick="showMavzu(2)">
+      <span class="nav-num">02</span>
+      <span>Faollik va Intentlar</span>
+    </div>
+    <div class="nav-item" onclick="showMavzu(3)">
+      <span class="nav-num">03</span>
+      <span>MVC Arxitekturasi</span>
+    </div>
+    <div class="nav-item" onclick="showMavzu(4)">
+      <span class="nav-num">04</span>
+      <span>View sinfi</span>
+    </div>
+    <div class="nav-item" onclick="showMavzu(5)">
+      <span class="nav-num">05</span>
+      <span>Resurslar</span>
+    </div>
+    <div class="nav-item" onclick="showMavzu(6)">
+      <span class="nav-num">06</span>
+      <span>Ma'lumotlar saqlash</span>
+    </div>
+    <div class="nav-item" onclick="showMavzu(7)">
+      <span class="nav-num">07</span>
+      <span>Ma'lumotlar ombori</span>
+    </div>
+    <div class="nav-item" onclick="showMavzu(8)">
+      <span class="nav-num">08</span>
+      <span>Asinxron bajarilish</span>
+    </div>
+    <div class="nav-item" onclick="showMavzu(9)">
+      <span class="nav-num">09</span>
+      <span>Kontent provayderlar</span>
+    </div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">Qo'shimcha</div>
+    <div class="nav-item" onclick="showPage('adabiyotlar')">
+      <span>📄</span> <span>Adabiyotlar</span>
+    </div>
+    <div class="nav-item" onclick="showPage('muallif')">
+      <span>ℹ️</span> <span>Muallif haqida</span>
+    </div>
+  </div>
+
+  <div class="nav-progress">
+    <div class="progress-label">
+      <span>Mavzular</span>
+      <span id="progress-text">0 / 9</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+    <div id="cert-btn-wrap" style="display:none;margin-top:12px;">
+      <button class="btn btn-primary" style="width:100%;justify-content:center;" onclick="showCertificatePrompt()">🎓 Sertifikat olish</button>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<div id="main">
+  <!-- TOPBAR -->
+  <div id="topbar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button id="menu-toggle" onclick="toggleSidebar()">☰</button>
+      <span class="topbar-title" id="page-title">Bosh sahifa</span>
+    </div>
+    <div class="topbar-actions">
+      <div class="search-wrap" style="margin:0;">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Qidirish..." id="search-input" oninput="handleSearch()" style="width:200px;padding-top:8px;padding-bottom:8px;">
+      </div>
+    </div>
+  </div>
+
+  <!-- HOME PAGE -->
+  <div class="page active" id="page-home">
+    <div class="hero">
+      <div class="hero-badge">📱 Elektron O'quv Qo'llanma</div>
+      <h1>Mobil Ilovalar Yaratish</h1>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <span>🏛️</span>
+          <span><strong>O'zbekiston Milliy Universiteti</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon">📖</div>
+        <div class="stat-num">9</div>
+        <div class="stat-label">Mavzu</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">✅</div>
+        <div class="stat-num">900</div>
+        <div class="stat-label">Jami test</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">💻</div>
+        <div class="stat-num">45</div>
+        <div class="stat-label">Amaliy topshiriq</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🎬</div>
+        <div class="stat-num">12</div>
+        <div class="stat-label">Video darslik</div>
+      </div>
+    </div>
+
+    <h3 style="font-size:18px;font-weight:900;margin-bottom:16px;">Barcha Mavzular</h3>
+    <div class="topic-grid" id="topic-grid">
+    </div>
+  </div>
+
+  <!-- KIRISH PAGE -->
+  <div class="page" id="page-kirish">
+    <div class="section-header">
+      <h2>📘 Kirish</h2>
+      <p>Qo'llanma haqida umumiy ma'lumot</p>
+    </div>
+    <div class="content-card">
+      <h3>🎯 Maqsad va vazifa</h3>
+      <p>Hozirgi vaqtda Android operatsion tizimi mobil qurilmalar uchun eng mashhur platforma hisoblanadi. Ushbu qo'llanmaning maqsadi sizni Android operatsion tizimi uchun mobil ilovalarni ishlab chiqish bilan tanishtirishdir.</p>
+      <p>Materialni taqdim etish uslubi ushbu platformaning API tomonidan taqdim etilgan uskunalar va vositalarni yoritishga emas, balki asosiy tamoyillarni tushuntirishga va amalda o'ziga xos xususiyatlarni namoyish etishga qaratilgan.</p>
+    </div>
+    <div class="content-card">
+      <h3>👥 Kimlar uchun mo'ljallangan?</h3>
+      <ul>
+        <li>Amaliy matematika yo'nalishida tahsil olayotgan talabalar</li>
+        <li>Mobil ilovalar yaratishni o'rganishni xohlovchilar</li>
+        <li>Android ilovalarini ishlab chiqishni boshlamoqchi bo'lganlar</li>
+        <li>Java dasturlash tilini biluvchilar</li>
+      </ul>
+    </div>
+    <div class="content-card">
+      <h3>📋 Bob tuzilishi</h3>
+      <p><strong>1-bob</strong> — Platformaga kirish: ishlab chiqish vositalari, asosiy komponentlar, loyihani yaratish va joylashtirishni tavsiflaydi.</p>
+      <p><strong>2-bob</strong> — Faollik(activity)ga bag'ishlangan: foydalanuvchi bilan o'zaro ta'siri uchun javob beradigan Android ilovalarining asosiy qurilish bloklari.</p>
+      <p><strong>3-bob</strong> — MVC arxitektura shabloniga asoslangan dastur yaratish.</p>
+      <p><strong>4-5-6-boblar</strong> — Komponentlar, resurslar bilan ishlash va ma'lumotlarni saqlash.</p>
+      <p><strong>7-bob</strong> — Kengaytirilgan misol: barcha oldingi materiallarni birlashtiradi.</p>
+      <p><strong>8-9-boblar</strong> — Asinxron ijro va kontent provayderlari.</p>
+    </div>
+    <div class="content-card">
+      <h3>⚙️ Kerakli dasturlar</h3>
+      <ul>
+        <li>Android Studio (Android ilovalar yaratish uchun IDE)</li>
+        <li>Java Development Kit (JDK) — Oracle websaytidan</li>
+        <li>Android SDK — Google saytidan bepul yuklab olish mumkin</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- MAVZU PAGE (Dynamic) -->
+  <div class="page" id="page-mavzu">
+    <div class="mavzu-header" id="mavzu-header">
+    </div>
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('nazariya')">📖 Nazariya</button>
+      <button class="tab" onclick="switchTab('amaliy')">💻 Amaliy</button>
+      <button class="tab" onclick="switchTab('test')">✅ Test</button>
+      <button class="tab" onclick="switchTab('video')">🎬 Video</button>
+    </div>
+    <div class="tab-content active" id="tab-nazariya"></div>
+    <div class="tab-content" id="tab-amaliy"></div>
+    <div class="tab-content" id="tab-test"></div>
+    <div class="tab-content" id="tab-video"></div>
+  </div>
+
+  <!-- ADABIYOTLAR PAGE -->
+  <div class="page" id="page-adabiyotlar">
+    <div class="section-header">
+      <h2>📄 Foydalanilgan Adabiyotlar</h2>
+    </div>
+    <div class="ref-item"><div class="ref-num">1</div><p>Tulaganov Zokir. <em>Mobil ilovalar yaratish.</em> O'quv qo'llanma. — Toshkent: O'zbekiston Milliy Universiteti, 2023.</p></div>
+    <div class="ref-item"><div class="ref-num">2</div><p>Google. <em>Android Developer Documentation.</em> — developer.android.com. 2024.</p></div>
+    <div class="ref-item"><div class="ref-num">3</div><p>Griffiths, Dawn; Griffiths, David. <em>Head First Android Development.</em> — O'Reilly Media, 2021.</p></div>
+    <div class="ref-item"><div class="ref-num">4</div><p>Stack Overflow. <em>Android tag documentation.</em> — stackoverflow.com/questions/tagged/android.</p></div>
+  </div>
+
+  <!-- MUALLIF PAGE -->
+  <div class="page" id="page-muallif">
+    <div class="section-header">
+      <h2>ℹ️ Mualliflar haqida</h2>
+    </div>
+
+    <!-- O'qituvchi -->
+    <div class="author-card" style="margin-bottom:20px;">
+      <div class="author-avatar">👨‍🏫</div>
+      <h3>Tulaganov Zokir</h3>
+      <div class="role">O'qituvchi • OʻzMU</div>
+      <p style="font-size:13px;color:var(--text2);max-width:480px;margin:12px auto;line-height:1.7;">
+        Amaliy matematika va kompyuter tahlili kafedrasi o'qituvchisi. Android ilovalarini ishlab chiqish bo'yicha o'quv qo'llanma muallifi.
+      </p>
+      <div class="author-tags">
+        <span class="badge badge-blue">Android</span>
+        <span class="badge badge-purple">Java</span>
+        <span class="badge badge-green">MVC</span>
+        <span class="badge badge-orange">SQLite</span>
+      </div>
+    </div>
+
+    <!-- Talabalar -->
+    <h3 style="font-size:16px;font-weight:800;margin-bottom:14px;color:var(--text2);">Elektron qo'llanma mualliflari — Talabalar</h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="author-card" style="padding:22px;">
+        <div class="author-avatar" style="width:56px;height:56px;font-size:24px;">👩‍💻</div>
+        <h3 style="font-size:15px;">Abdullayeva Hilola</h3>
+        <div class="role">Talaba</div>
+      </div>
+      <div class="author-card" style="padding:22px;">
+        <div class="author-avatar" style="width:56px;height:56px;font-size:24px;">👩‍🎓</div>
+        <h3 style="font-size:15px;">Raxmonova Dilso'z</h3>
+        <div class="role">Talaba</div>
+      </div>
+      <div class="author-card" style="padding:22px;">
+        <div class="author-avatar" style="width:56px;height:56px;font-size:24px;">👩‍🔬</div>
+        <h3 style="font-size:15px;">Umidjonova Xumora</h3>
+        <div class="role">Talaba</div>
+      </div>
+      <div class="author-card" style="padding:22px;">
+        <div class="author-avatar" style="width:56px;height:56px;font-size:24px;">👨‍💻</div>
+        <h3 style="font-size:15px;">O'ktamov Azamat</h3>
+        <div class="role">Talaba</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const mavzular = [
+  {
+    id: 1,
+    nom: "Android ilovalarini ishlab chiqish asoslari",
+    qisqa: "Android SDK, paketlar menejeri, loyiha tuzilishi, manifest fayli va loyiha yig'ilishi.",
+    icon: "🤖",
+    video: [
+      { title: "Android Studio o'rnatish va birinchi loyiha", url: "https://youtube.com/watch?v=HJ8zcdmSGhc" },
+      { title: "Android SDK va Kotlin asoslari", url: "https://youtube.com/watch?v=chVRRnpc2sA" }
+    ],
+    nazariya: [
+      {
+        nom: "1.1. Android SDK",
+        matn: `Android SDK - bu Android platformasi uchun ilovalarni ishlab chiqish imkonini beruvchi vositalar to'plami. U dasturchiga Android platformasi APIlari, ilovalar yaratish va yig'ish utilitalari, virtual qurilma obrazlarini boshqarish va boshqa amallarni bajarish uchun yordamchi dasturlarni taqdim etadi.
+
+Android SDK barcha asosiy platformalar uchun tekin va uni Google saytidan yuklab olish mumkin: http://developer.android.com/sdk/index.html
+
+Android SDK-da Java tili kompilyatori mavjud emas, shuning uchun Android ilovalarini kompilyatsiya qilish uchun Java Development Kit (JDK) ham talab qilinadi.`,
+        kod: null
+      },
+      {
+        nom: "1.3. Loyihani yaratish",
+        matn: `Android loyihasini yaratish uchun android utilita dasturidan quyidagi buyruq qatori interfeysi yordamida foydalaniladi:`,
+        kod: `android create project --target android-15 --name HelloWorld \\
+  --path HelloWorld --activity MainActivity \\
+  --package ru.ac.uniyar.helloworld`
+      },
+      {
+        nom: "1.4. Loyiha tuzilishi",
+        matn: `Loyiha katalogida quyidagi asosiy fayl va kataloglar yaratiladi:
+• AndroidManifest.xml — manifest fayli (asosiy konfiguratsiya)
+• build.xml — ant yig'ish fayli
+• src — dastur manba matnlarini o'z ichiga olgan katalog
+• res — resurs fayllarni o'z ichiga olgan katalog`,
+        kod: null
+      },
+      {
+        nom: "1.5. Manifest fayli",
+        matn: `AndroidManifest.xml fayli Android ilovasi uchun asosiy konfiguratsiya faylidir. U ilovani tashkil etuvchi barcha komponentlarning ta'riflarini, ularning o'zaro ta'sirini, loyihani yig'ish shartlarini va turli resurslarga kirish huquqlarini tavsiflaydi.`,
+        kod: `<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="ru.ac.uniyar.helloworld"
+    android:versionCode="1" android:versionName="1.0">
+
+    <uses-sdk android:minSdkVersion="15" />
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <application android:label="@string/app_name"
+                 android:icon="@drawable/ic_launcher">
+        <activity android:name="MainActivity"
+                  android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>`
+      },
+      {
+        nom: "1.6. Loyiha yig'ilishi",
+        matn: `Loyihani yig'ish va paket yaratish uchun ant yig'ish vositasidan foydalaniladi. Asosiy maqsadlar:
+• help — barcha maqsadlar haqida ma'lumotnoma
+• debug — sinov uchun yig'ish
+• release — Google Play'ga yuklash uchun yig'ish
+• install — emulyatorga o'rnatish
+• clean — loyihani tozalash`,
+        kod: `# Yig'ish
+ant debug
+
+# Yig'ish va emulyatorga o'rnatish
+ant debug install`
+      }
+    ],
+    amaliy: [
+      { nom: "HelloWorld ilovasi", matn: "Android Studio yordamida birinchi 'HelloWorld' ilovasini yarating. Manifest faylini ko'rib chiqing va asosiy komponentlarni aniqlang.", qiyinlik: 1 },
+      { nom: "Manifest fayli tahrir qilish", matn: "Yaratilgan loyihanining AndroidManifest.xml faylini oching va internet ruxsatini qo'shing. Ilovaning versiya nomini o'zgartiring.", qiyinlik: 2 },
+      { nom: "SDK paketlarini o'rnatish", matn: "Android SDK Manager orqali API 21 (Android 5.0) versiyasi uchun kerakli paketlarni o'rnating. O'rnatilgan paketlar ro'yxatini kuzating.", qiyinlik: 2 },
+      { nom: "Loyiha tuzilishini o'rganish", matn: "Yangi loyiha yarating va uning tuzilishini o'rganib chiqing: src, res, build.gradle fayllarining vazifasini tushuntirib yozing.", qiyinlik: 1 },
+      { nom: "Virtual qurilma sozlash", matn: "Android Virtual Device (AVD) Manager orqali Pixel 4 modeliga mos virtual qurilma yarating va 'HelloWorld' ilovasini unga o'rnating.", qiyinlik: 3 }
+    ],
+    testlar: [
+      { s: "Android amaliyot tizimi bazasi sifatida qaysi amaliyot tizimining yadrosidan foydalanilgan?", v: ["Linux", "Windows", "Mac OS", "Unix"], t: 0 },
+      { s: "Android SDK qayerdan yuklab olinadi?", v: ["Apple saytidan", "Microsoft saytidan", "Google saytidan", "Oracle saytidan"], t: 2 },
+      { s: "AndroidManifest.xml fayli nima maqsadda ishlatiladi?", v: ["Rasmlarni saqlash", "Asosiy konfiguratsiya fayli", "Manba kodlarini saqlash", "Ma'lumotlar bazasi"], t: 1 },
+      { s: "Loyiha tuzilishidagi 'src' katalogi nima?", v: ["Resurs fayllar", "Manba matnlari", "Konfiguratsiya", "Rasmlar"], t: 1 },
+      { s: "Loyiha tuzilishidagi 'res' katalogi nima?", v: ["Manba matnlari", "Konfiguratsiya fayllari", "Resurs fayllar", "Test fayllar"], t: 2 },
+      { s: "Androidning 4.4 versiyasi nima deb ataladi?", v: ["Lollipop", "Marshmallow", "KitKat", "Jelly Bean"], t: 2 },
+      { s: "Android ilovalarini yig'ish uchun qaysi vositadan foydalaniladi?", v: ["Maven", "Gradle / Ant", "Npm", "Pip"], t: 1 },
+      { s: "Java kompilyatori Android SDK-da mavjudmi?", v: ["Ha, mavjud", "Yo'q, JDK kerak", "Ba'zan mavjud", "Faqat Windows uchun"], t: 1 },
+      { s: "'android:versionCode' atributi nima uchun ishlatiladi?", v: ["Ilova nomi", "Ichki versiya raqami", "Paket nomi", "Ruxsatlar"], t: 1 },
+      { s: "Qaysi element ilovani Google Play'da ko'rsatish uchun zarur?", v: ["ACTION_VIEW", "ACTION_SEND", "ACTION_MAIN + LAUNCHER", "ACTION_EDIT"], t: 2 },
+      { s: "Android SDK-dagi 'ant debug install' buyrug'i nima qiladi?", v: ["Faqat yig'adi", "Emulyatorga o'rnatadi", "O'chiradi", "Tekshiradi"], t: 1 },
+      { s: "uses-permission elementi nima uchun kerak?", v: ["Ruxsatlarni e'lon qilish", "Komponentlar ro'yxati", "Versiya belgilash", "Resurs yuklash"], t: 0 },
+      { s: "Android ilovasi komponentlari qanday o'zaro muloqot qiladi?", v: ["Bevosita chaqirish", "Intent orqali", "XML orqali", "HTTP orqali"], t: 1 },
+      { s: "Ant yig'ish faylining nomi odatda qanday?", v: ["pom.xml", "build.gradle", "build.xml", "make.xml"], t: 2 },
+      { s: "uses-feature elementi qanday maqsadda ishlatiladi?", v: ["Ruxsatlar", "Qurilma xususiyatlarini e'lon qilish", "Menyu yaratish", "Animatsiya"], t: 1 },
+      { s: "Android platformasining qaysi versiyasi API 15 bilan mos keladi?", v: ["Android 2.3", "Android 3.0", "Android 4.0.3", "Android 5.0"], t: 2 },
+      { s: "SDK katalogi ichidagi 'tools' katalogida qaysi utilita joylashgan?", v: ["adb", "android", "emulator", "aapt"], t: 1 },
+      { s: "Google Play-da ilovalar ro'yxatini filtrlash uchun nima ishlatiladi?", v: ["uses-permission", "uses-feature", "application", "activity"], t: 1 },
+      { s: "Ant maqsadlari orasidagi bog'liqlik nima beradi?", v: ["Tezroq ishlash", "Tartibli bajarish", "Ko'proq xotira", "Parallellik"], t: 1 },
+      { s: "IDE nima?", v: ["Internet Development Environment", "Integrated Development Environment", "Internal Debug Engine", "Interface Design Editor"], t: 1 }
+    ]
+  },
+  {
+    id: 2,
+    nom: "Faollik va Intent(niyyat)lar",
+    qisqa: "Android ilovasi komponentlari, Intent tushunchasi, faollik hayot sikli va faolliklar steki.",
+    icon: "🔄",
+    video: [
+      { title: "Android Activity va Intent tushunchalari", url: "https://youtu.be/WBqygopzMLs" }
+    ],
+    nazariya: [
+      {
+        nom: "2.1. Android ilovasi komponentlari",
+        matn: `Oddiy Android ilovasi quyidagi turlarga tegishli komponentlardan iborat:
+• Faollik (activity) — foydalanuvchi bilan o'zaro aloqa bo'lovchi komponent
+• Xizmat (service) — fon jarayoni
+• Kontent provayderi (content provider) — xotiradagi ma'lumotlarga kirishni ta'minlovchi komponent
+• Efir xabarlari uchun tinglovchi (broadcast receiver) — global hodisalar uchun ishlov beruvchi
+
+Ushbu komponentlar bir-biridan mutlaqo mustaqil va boshqa komponentlar bilan o'zaro aloqa qilish uchun aniq belgilangan interfeyslarga ega.`,
+        kod: null
+      },
+      {
+        nom: "2.2. Intent",
+        matn: `Android ilovalarida intent ba'zi amallarni bajarish uchun so'rovni inkasulyatsiya qiluvchi ob'yektdir. Intent quyidagilarni o'z ichiga olishi mumkin:
+• Bajarilishi zarur bo'lgan harakat (majburiy komponent)
+• Harakatlarni guruhlash imkonini beruvchi toifalar to'plami
+• Harakat qilinadigan ma'lumotlarni aniqlaydigan URI
+• Amalni bajarish uchun qo'shimcha parametrlar (extras)`,
+        kod: `// Web sahifani ochish uchun intent
+Intent intent = new Intent(Intent.ACTION_VIEW,
+    Uri.parse("http://developer.android.com"));
+startActivity(intent);
+
+// Boshqa faollikni chaqirish
+Intent intent2 = new Intent(this, OtherActivity.class);
+startActivity(intent2);`
+      },
+      {
+        nom: "2.4. Faollikning hayot sikli",
+        matn: `Faollikning hayot sikli asosiy holatlari:
+• running/resumed — faollik oldingi planda va fokusda
+• paused — faollik oldingi planda, lekin fokusda emas
+• stopped — faollik fonda, ekranda ko'rinmaydi
+
+Muhim callback-usullar:
+• onCreate() — faollik yaratilganda
+• onPause() — fokus yo'qotilganda (holatni saqlash kerak!)
+• onResume() — holatni tiklash
+• onDestroy() — faollik tugatilganda`,
+        kod: `@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    setContentView(R.layout.activity_main);
+    // Interfeys ishga tushirish
+}
+
+@Override
+protected void onPause() {
+    super.onPause();
+    // Holatni saqlash
+    saveState();
+}
+
+@Override
+protected void onResume() {
+    super.onResume();
+    // Holatni tiklash
+    restoreState();
+}`
+      },
+      {
+        nom: "2.8. Faollik natijasini qaytarish",
+        matn: `Faollikdan natija qaytarish uchun startActivityForResult() ishlatiladi:`,
+        kod: `// Meros faollikni ishga tushirish
+Intent intent = new Intent(this, EnterAddressActivity.class);
+startActivityForResult(intent, REQUEST_CODE);
+
+// Natijani qaytarish (meros faollikda)
+Intent result = new Intent();
+result.putExtra("address", address);
+setResult(RESULT_OK, result);
+finish();
+
+// Natijani qabul qilish
+@Override
+protected void onActivityResult(int requestCode,
+    int resultCode, Intent data) {
+    if (resultCode == RESULT_OK) {
+        String address = data.getStringExtra("address");
+    }
+}`
+      }
+    ],
+    amaliy: [
+      { nom: "Ikki faollik o'rtasida o'tish", matn: "Birinchi faollikdan ikkinchi faollikka o'tuvchi tugma yarating. Intent yordamida ma'lumot uzating va ikkinchi faollikda ko'rsating.", qiyinlik: 2 },
+      { nom: "Hayot siklini kuzatish", matn: "Barcha hayot sikli metodlarida (onCreate, onPause, onResume, onStop, onDestroy) Log.d yordamida xabar chiqaring va Logcat'ni kuzating.", qiyinlik: 2 },
+      { nom: "Web brauzer ochish", matn: "Tugma bosilganda ACTION_VIEW intent orqali android.com sahifasini brauzerda ochuvchi ilova yarating.", qiyinlik: 1 },
+      { nom: "Natijali faollik", matn: "startActivityForResult() yordamida foydalanuvchidan ism kirituvchi faollik yarating. Kiritilgan ism asosiy faollikda ko'rsatilsin.", qiyinlik: 3 },
+      { nom: "Ekran aylantirishda holat saqlash", matn: "onSaveInstanceState() va onRestoreInstanceState() metodlaridan foydalanib, ekran aylanganda EditText mazmunini saqlovchi ilova yarating.", qiyinlik: 3 }
+    ],
+    testlar: [
+      { s: "Faollik (Activity) nima?", v: ["Fon jarayoni", "Foydalanuvchi bilan o'zaro aloqa komponenti", "Ma'lumotlar ombori", "Broadcast eshituvchi"], t: 1 },
+      { s: "Intent qanday ob'yekt?", v: ["Faollik turi", "So'rovni inkasulyatsiya qiluvchi ob'yekt", "Xizmat turi", "Resurs turi"], t: 1 },
+      { s: "Faollik yaratilganda qaysi metod chaqiriladi?", v: ["onStart()", "onResume()", "onCreate()", "onPause()"], t: 2 },
+      { s: "startActivityForResult() nima qiladi?", v: ["Faollikni oddiy ishga tushiradi", "Natija qaytaradigan faollik ishga tushiradi", "Faollikni yopadi", "Xizmat ishga tushiradi"], t: 1 },
+      { s: "RESULT_OK konstantasi nima uchun?", v: ["Xato kodi", "Muvaffaqiyatli natija", "Bekor qilish", "Kutish"], t: 1 },
+      { s: "Broadcast Receiver nima?", v: ["Foydalanuvchi interfeysi", "Global hodisalar uchun ishlov beruvchi", "Ma'lumot bazasi", "Tarmoq komponenti"], t: 1 },
+      { s: "Hayot siklidagi 'paused' holat qachon bo'ladi?", v: ["Faollik fonda", "Dialog/popup bilan to'silganda", "Ekran o'chganda", "Ilova yangilanganda"], t: 1 },
+      { s: "getIntent() usuli nima qaytaradi?", v: ["Yangi intent yaratadi", "Faollikni ishga tushirgan intentni qaytaradi", "Faollikni yopadi", "Kontekst qaytaradi"], t: 1 },
+      { s: "Stek (Back Stack) nimani saqlaydi?", v: ["Rasmlar", "Faolliklar ketma-ketligi", "Ma'lumotlar", "Sozlamalar"], t: 1 },
+      { s: "onDestroy() qachon chaqiriladi?", v: ["Faollik pauza bo'lganda", "Faollik tugatilganda", "Yaratilganda", "Resume bo'lganda"], t: 1 },
+      { s: "Intent komponentlari ichida URI nima?", v: ["Ilova nomi", "Harakat qilinadigan ma'lumot manzili", "Versiya raqami", "Paket nomi"], t: 1 },
+      { s: "'Back' tugmasi bosilganda nima bo'ladi?", v: ["Faollik pauza bo'ladi", "Faollik stekdan olib tashlanadi", "Ilova to'liq yopiladi", "Home sahifaga qaytadi"], t: 1 },
+      { s: "Content Provider nima?", v: ["Foydalanuvchi interfeysi", "Xotiradagi ma'lumotlarga kirishni ta'minlovchi", "Animatsiya komponenti", "Tarmoq so'rovi"], t: 1 },
+      { s: "android.intent.action.MAIN nima uchun?", v: ["Web sahifa ochish", "Ilovani ro'yxatda ko'rsatish va ishga tushirish", "SMS yuborish", "Rasm ko'rsatish"], t: 1 },
+      { s: "onSaveInstanceState() qachon chaqiriladi?", v: ["Har doim", "Tizim konfiguratsiyasi o'zgarganda", "Faqat xatolikda", "Faqat o'chirishda"], t: 1 },
+      { s: "Intent.ACTION_VIEW odatda nima qiladi?", v: ["Kamera ochadi", "Ko'rsatishga mos komponent topadi", "SMS yuboradi", "Fayl o'chiradi"], t: 1 },
+      { s: "finish() metodi nima qiladi?", v: ["Ilovani o'chiradi", "Joriy faollikni yopadi", "Ma'lumot saqlaydi", "Xizmat to'xtatadi"], t: 1 },
+      { s: "putExtra() metodi nima uchun?", v: ["Faollik yaratish", "Intentga qo'shimcha ma'lumot qo'shish", "Ruxsat berish", "Resurs yuklash"], t: 1 },
+      { s: "Service nima?", v: ["Foydalanuvchi interfeysi", "Fon jarayoni", "Ma'lumot ombori", "Ruxsat tizimi"], t: 1 },
+      { s: "'Home' tugmasi bosilganda faollik qaysi holatga o'tadi?", v: ["Tugatiladi", "Fonga o'tadi (stopped)", "Pauza bo'ladi", "O'chadi"], t: 1 }
+    ]
+  },
+  {
+    id: 3,
+    nom: "MVC Arxitekturasida Oddiy Dasturga Misol",
+    qisqa: "Model-Ko'rinish-Nazoratchi (MVC) arxitektura shabloni va amaliy misol — hisoblagich dasturi.",
+    icon: "🏗️",
+    video: [
+      { title: "MVC Pattern Android'da", url: "https://youtube.com/watch?v=Jy2GXZP9my8" },
+      { title: "Android MVC amaliyot", url: "https://youtube.com/watch?v=ejVu4_f-05A" }
+    ],
+    nazariya: [
+      {
+        nom: "3.1. Model-Ko'rinish-Nazoratchi Arxitekturasi",
+        matn: `MVC (Model-View-Controller) — keng tarqalgan arxitektura shablon:
+• Model — ma'lumot va biznes logikasi
+• View (Ko'rinish) — foydalanuvchi interfeysi (XML layoutlar)
+• Controller (Nazoratchi) — foydalanuvchi kiritgan ma'lumotlarni qayta ishlash (Activity)
+
+Android'da bu shablonning amaliy tatbiqi: XML fayllari View, Activity sinflari Controller, alohida Java sinflari esa Model rolini bajaradi.`,
+        kod: null
+      },
+      {
+        nom: "3.3. Foydalanuvchi interfeysini yaratish",
+        matn: `XML orqali interfeys yaratish — Android'da UI asosi:`,
+        kod: `<!-- res/layout/activity_main.xml -->
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/counter_value"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textSize="48sp"
+        android:gravity="center"
+        android:text="0"/>
+
+    <Button
+        android:id="@+id/increment_btn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="+ Ko'paytirish"/>
+
+    <Button
+        android:id="@+id/decrement_btn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="- Kamaytirish"/>
+</LinearLayout>`
+      },
+      {
+        nom: "3.6–3.7. Hisoblagich modeli va Controller",
+        matn: `Model va Controller qismlarini ajratish:`,
+        kod: `// Model sinfi
+public class Counter {
+    private int value = 0;
+
+    public void increment() { value++; }
+    public void decrement() { value--; }
+    public int getValue() { return value; }
+}
+
+// Controller (Activity)
+public class MainActivity extends Activity {
+    private Counter counter = new Counter();
+    private TextView counterDisplay;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        counterDisplay = (TextView) findViewById(R.id.counter_value);
+
+        Button inc = (Button) findViewById(R.id.increment_btn);
+        inc.setOnClickListener(v -> {
+            counter.increment();
+            counterDisplay.setText(String.valueOf(counter.getValue()));
+        });
+
+        Button dec = (Button) findViewById(R.id.decrement_btn);
+        dec.setOnClickListener(v -> {
+            counter.decrement();
+            counterDisplay.setText(String.valueOf(counter.getValue()));
+        });
+    }
+}`
+      }
+    ],
+    amaliy: [
+      { nom: "Oddiy hisoblagich", matn: "MVC shablonidan foydalanib, +/- tugmalari bo'lgan hisoblagich ilovasini yarating. Counter sinfini alohida yozing.", qiyinlik: 2 },
+      { nom: "Kalkulyator", matn: "To'rt arifmetik amal (+, -, *, /) bajaradigan sodda kalkulyator yarating. MVC shablonini qo'llang.", qiyinlik: 3 },
+      { nom: "Ekran yo'nalishi", matn: "Ekran aylantirilganda hisoblagich qiymati saqlanadigan qilib onSaveInstanceState() metodini implements qiling.", qiyinlik: 2 },
+      { nom: "Faol model", matn: "Observable pattern yordamida faol model yarating. Counter qiymati o'zgarganda UI avtomatik yangilaning.", qiyinlik: 4 },
+      { nom: "MVC hujjatlashtirish", matn: "Yaratilgan kalkulyator ilovasi uchun UML diagramma chizing: Model, View, Controller orasidagi munosabatlarni ko'rsating.", qiyinlik: 3 }
+    ],
+    testlar: [
+      { s: "MVC nima?", v: ["Mobil View Controller", "Model-View-Controller", "Main View Component", "Module Version Control"], t: 1 },
+      { s: "Android MVC'da View roli kimga tegishli?", v: ["Activity", "XML layout fayllari", "Java sinflari", "Manifest fayli"], t: 1 },
+      { s: "Android MVC'da Controller roli nima?", v: ["XML fayllar", "Model sinflar", "Activity sinflari", "Resurs fayllar"], t: 2 },
+      { s: "setContentView() nima qiladi?", v: ["Activity yaratadi", "XML layoutni yuklaydi", "Model yaratadi", "Intent yuboradi"], t: 1 },
+      { s: "findViewById() nima qaytaradi?", v: ["Yangi View yaratadi", "ID bo'yicha interfeys elementini topadi", "Layout yuklaydi", "Rang o'zgartiradi"], t: 1 },
+      { s: "MVC'ning asosiy maqsadi nima?", v: ["Tezlikni oshirish", "Kodni ajratish va tartibga solish", "Xotira kamaytirish", "Animatsiya qo'shish"], t: 1 },
+      { s: "OnClickListener qayerda ishlatiladi?", v: ["Modelda", "Controllerda (Activity)", "XML faylda", "Manifest faylda"], t: 1 },
+      { s: "LinearLayout'da orientation='vertical' nimani bildiradi?", v: ["Gorizontal joylashtirish", "Vertikal joylashtirish", "Markazlashtirish", "Cho'zish"], t: 1 },
+      { s: "match_parent qiymati nima bildiradi?", v: ["O'z hajmida", "Ota element hajmida", "0 piksel", "Ekran yarmi"], t: 1 },
+      { s: "wrap_content qiymati nima bildiradi?", v: ["Ekran to'ldirish", "Mazmum hajmiga moslash", "0 piksel", "100 piksel"], t: 1 },
+      { s: "Passiv model qanday yangilanadi?", v: ["Avtomatik", "Controller tomonidan", "O'z-o'zidan", "Observer orqali"], t: 1 },
+      { s: "Faol model (Active Model) nima?", v: ["Controllerga xabar beruvchi model", "Passiv model", "XML model", "Database modeli"], t: 0 },
+      { s: "R.id.button_name nima?", v: ["String resurs", "Resurs ID raqami", "Fayl nomi", "Paket nomi"], t: 1 },
+      { s: "setText() metodi qaysi sinfga tegishli?", v: ["Button", "TextView", "LinearLayout", "Activity"], t: 1 },
+      { s: "MVC afzalligi nima?", v: ["Kodning murakkablashishi", "Kodni qayta ishlatish imkoniyati", "Ko'proq fayl", "Sekinroq ishlash"], t: 1 },
+      { s: "Ekran aylantirilganda Activity nima qiladi?", v: ["Pauza bo'ladi", "Qayta yaratiladi (destroy + create)", "Hech narsa", "Fonga o'tadi"], t: 1 },
+      { s: "onSaveInstanceState() qaysi holatda zarur?", v: ["Har doim", "Konfiguratsiya o'zgarganda", "Faqat xatolikda", "Hech qachon"], t: 1 },
+      { s: "View'da gravity='center' nima qiladi?", v: ["Chapga suradi", "Mazmunni markazlashtiradi", "O'ng suradi", "Kattalashadi"], t: 1 },
+      { s: "textSize='48sp' nimani anglatadi?", v: ["Piksel o'lchami", "Masshtablanuvchi piksel (Scale-independent Pixel)", "Dp o'lchami", "Foiz o'lchami"], t: 1 },
+      { s: "MVC'da Model qanday komponent?", v: ["Interfeys", "Ma'lumot va biznes logika", "Faollik", "Resurs"], t: 1 }
+    ]
+  },
+  {
+    id: 4,
+    nom: "View Sinfi va Uning Imkoniyatlari",
+    qisqa: "View sinfining maqsadi, teginish va klaviatura hodisalari, vidjet ierarxiyasi va chizish.",
+    icon: "🎨",
+    video: [
+      { title: "Android View va Custom Views", url: "https://youtube.com/watch?v=zIvuJXmjRi8" }
+    ],
+    nazariya: [
+      { nom: "4.1. View sinfining maqsadi", matn: "View sinfi Android'da barcha interfeys elementlarining asosiy sinfidir. U ekranda to'rtburchak maydonni ifodalaydi va ushbu maydonda chizish hamda hodisalarni qayta ishlash imkoniyatini beradi. Barcha vidjetlar (Button, TextView, EditText va h.k.) View'dan meros oladi.", kod: null },
+      { nom: "4.2–4.3. Hodisalarni boshqarish", matn: "Teginish va klaviatura hodisalari:", kod: `// Teginish hodisasi
+view.setOnTouchListener((v, event) -> {
+    switch (event.getAction()) {
+        case MotionEvent.ACTION_DOWN:
+            // Bosish
+            break;
+        case MotionEvent.ACTION_MOVE:
+            // Siljitish
+            break;
+        case MotionEvent.ACTION_UP:
+            // Qo'yib yuborish
+            break;
+    }
+    return true;
+});
+
+// Klaviatura hodisasi
+editText.setOnKeyListener((v, keyCode, event) -> {
+    if (event.getAction() == KeyEvent.ACTION_DOWN
+            && keyCode == KeyEvent.KEYCODE_ENTER) {
+        // Enter bosildi
+        return true;
+    }
+    return false;
+});` },
+      { nom: "4.5. Vidjetlarda chizish", matn: "Maxsus chizish uchun View sinfidan meros olib onDraw() metodini qayta aniqlash kerak:", kod: `public class MyCanvas extends View {
+    private Paint paint;
+
+    public MyCanvas(Context ctx) {
+        super(ctx);
+        paint = new Paint();
+        paint.setColor(Color.BLUE);
+        paint.setStrokeWidth(5);
+    }
+
+    @Override
+    protected void onDraw(Canvas canvas) {
+        super.onDraw(canvas);
+        // To'rtburchak chizish
+        canvas.drawRect(50, 50, 200, 200, paint);
+        // Doira chizish
+        paint.setColor(Color.RED);
+        canvas.drawCircle(300, 150, 100, paint);
+        // Chiziq
+        paint.setColor(Color.GREEN);
+        canvas.drawLine(0, 0, getWidth(), getHeight(), paint);
+    }
+}` }
+    ],
+    amaliy: [
+      { nom: "Maxsus View yaratish", matn: "View sinfidan meros olib, onDraw() metodida o'z initiyollaringizni chizuvchi maxsus ko'rinish yarating.", qiyinlik: 3 },
+      { nom: "Teginish koordinatalari", matn: "Foydalanuvchi ekranga tekkanda, teginish koordinatalari (x, y) va barmoqlar soni ko'rsatiladigan ilova yarating.", qiyinlik: 2 },
+      { nom: "Rasm chizish ilovasi", matn: "Foydalanuvchi barmoq bilan ekranda erkin rasm chizishi mumkin bo'lgan oddiy paint ilovasi yarating.", qiyinlik: 4 },
+      { nom: "Klaviatura hodisalari", matn: "EditText'da foydalanuvchi Enter bosganida matn qayta ishlanadigan va keyingi maydonga o'tiladigan ilova yarating.", qiyinlik: 2 },
+      { nom: "View animatsiyasi", matn: "ObjectAnimator yordamida View ni aylantirib, kattalashtirib, va siljitib animatsiya yarating.", qiyinlik: 3 }
+    ],
+    testlar: [
+      { s: "View sinfi nima?", v: ["Ma'lumot sinfi", "Barcha interfeys elementlari asosi", "Tarmoq sinfi", "Ma'lumot bazasi"], t: 1 },
+      { s: "onDraw() metodi nima uchun?", v: ["Ma'lumot saqlash", "Ekranda chizish", "Hodisa qayta ishlash", "Model yaratish"], t: 1 },
+      { s: "Canvas nima?", v: ["Rang", "Chizish yuzasi", "Vidjet", "Layout"], t: 1 },
+      { s: "Paint sinfi nima?", v: ["Rang va chizish uslubini belgilaydi", "Layout yaratadi", "Hodisa tutadi", "Ma'lumot saqlaydi"], t: 0 },
+      { s: "MotionEvent.ACTION_DOWN nima?", v: ["Qo'yib yuborish", "Siljitish", "Bosish holati", "Ko'tarish"], t: 2 },
+      { s: "invalidate() metodi nima qiladi?", v: ["View o'chiradi", "Qayta chizishni so'raydi", "Animatsiya to'xtatadi", "Layout yangilaydi"], t: 1 },
+      { s: "ViewGroup nima?", v: ["Alohida View", "Boshqa View'larni o'z ichiga oluvchi View", "Animatsiya turi", "Resurs turi"], t: 1 },
+      { s: "LinearLayout qaysi View turidan?", v: ["View", "ViewGroup", "TextView", "Activity"], t: 1 },
+      { s: "dp o'lchami nima?", v: ["Piksel", "Density-independent Pixel (zichlikdan mustaqil)", "Sm", "Foiz"], t: 1 },
+      { s: "sp o'lchami nima uchun?", v: ["Rasm uchun", "Shrift o'lchami uchun (masshtablanuvchi)", "Layout uchun", "Rang uchun"], t: 1 },
+      { s: "setOnClickListener nima qiladi?", v: ["Animatsiya qo'shadi", "Bosish hodisasini ulaydi", "Rang o'zgartiradi", "View o'chiradi"], t: 1 },
+      { s: "Visibility='GONE' nima bildiradi?", v: ["Ko'rinmaydi, joy egallaydi", "Ko'rinadi", "Ko'rinmaydi, joy egallamaydi", "Yashirin"], t: 2 },
+      { s: "drawCircle() metodida nechta parametr bor?", v: ["2", "3", "4", "5"], t: 2 },
+      { s: "KeyEvent.KEYCODE_ENTER qaysi tugmaga to'g'ri keladi?", v: ["Space", "Enter", "Backspace", "Tab"], t: 1 },
+      { s: "View.VISIBLE konstantasi qiymati qancha?", v: ["0", "4", "8", "1"], t: 0 },
+      { s: "onMeasure() metodi nima uchun?", v: ["Chizish", "View o'lchamini hisoblash", "Hodisa tutish", "Animatsiya"], t: 1 },
+      { s: "requestFocus() nima qiladi?", v: ["View yopadi", "View fokusni olishini so'raydi", "Rang o'zgartiradi", "O'lcham o'zgartiradi"], t: 1 },
+      { s: "Hodisalar qaysi tartibda uzatiladi?", v: ["Farzand → Ota", "Ota → Farzand", "Bir vaqtda", "Tasodifiy"], t: 0 },
+      { s: "Canvas.drawRect() nechta parametr oladi?", v: ["2", "3", "5", "6"], t: 2 },
+      { s: "Paint.setAntiAlias(true) nima qiladi?", v: ["Tezlashtiradi", "Qirralarni tekislaydi", "Rangni o'zgartiradi", "O'lcham kichraytiradi"], t: 1 }
+    ]
+  },
+  {
+    id: 5,
+    nom: "Resurslar bilan Ishlash",
+    qisqa: "Resurslar tushunchasi, tasniflash, qo'llash, konfiguratsiyaga bog'liq resurslar va menyu.",
+    icon: "📦",
+    video: [
+      { title: "Android Resources bilan ishlash", url: "https://youtube.com/watch?v=5pHvVeUnG8M" }
+    ],
+    nazariya: [
+      { nom: "5.1–5.2. Resurslar tushunchasi va tasniflash", matn: `Android ilovasidagi resurslar - kod bilan birga ishlovchi tashqi fayllar:
+• Rastrli rasmlar (drawable) — PNG, JPG, WebP
+• Vektorli grafikalar (vector drawable)
+• XML layout fayllari
+• Matn qatorlari (strings.xml)
+• Ranglar (colors.xml)
+• O'lchamlar (dimens.xml)
+• Menyular (menu/)
+• Animatsiyalar (anim/)
+
+Barcha resurslar res/ katalogida saqlanadi.`, kod: null },
+      { nom: "5.3. Resurslardan foydalanish", matn: "Resurslarga murojaat qilish:", kod: `// XML'da
+android:text="@string/app_name"
+android:color="@color/primary"
+android:src="@drawable/icon"
+
+// Kodda
+String name = getString(R.string.app_name);
+int color = ContextCompat.getColor(this, R.color.primary);
+Drawable icon = ContextCompat.getDrawable(this, R.drawable.icon);` },
+      { nom: "5.4. Konfiguratsiyaga bog'liq resurslar", matn: `Qurilma konfiguratsiyasiga qarab turli resurslar ishlatiladi:
+• res/layout-land/ — gorizontal ekran uchun layoutlar
+• res/values-uz/ — o'zbek tili uchun matnlar
+• res/drawable-hdpi/ — yuqori zichlikli ekranlar uchun
+• res/layout-sw600dp/ — 600dp kenglikdan katta ekranlar uchun
+
+Android kerakli resursni avtomatik tanlaydi.`, kod: null },
+      { nom: "5.5–5.6. Menyu yaratish", matn: "XML orqali menyu va ActionBar:", kod: `<!-- res/menu/main_menu.xml -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/menu_add"
+          android:title="Qo'shish"
+          android:icon="@drawable/ic_add"
+          android:showAsAction="ifRoom"/>
+    <item android:id="@+id/menu_settings"
+          android:title="Sozlamalar"/>
+</menu>
+
+// Activity'da
+@Override
+public boolean onCreateOptionsMenu(Menu menu) {
+    getMenuInflater().inflate(R.menu.main_menu, menu);
+    return true;
+}
+
+@Override
+public boolean onOptionsItemSelected(MenuItem item) {
+    if (item.getItemId() == R.id.menu_add) {
+        // Qo'shish amali
+        return true;
+    }
+    return super.onOptionsItemSelected(item);
+}` }
+    ],
+    amaliy: [
+      { nom: "Ko'p tillilik", matn: "Ilovani o'zbek va rus tillarini qo'llab-quvvatlash uchun res/values/ va res/values-ru/ kataloglarida strings.xml yarating.", qiyinlik: 2 },
+      { nom: "Ekran o'lchami", matn: "Telefon va planshet uchun alohida layout yarating (res/layout/ va res/layout-sw600dp/).", qiyinlik: 3 },
+      { nom: "Ranglar va uslublar", matn: "res/values/colors.xml va res/values/styles.xml fayllarini yarating. Ilovada style qo'llang.", qiyinlik: 2 },
+      { nom: "Menyu yaratish", matn: "Asosiy menyu va kontekst menyu yarating. Menyu elementlari bosilganda mos amallar bajarilsin.", qiyinlik: 3 },
+      { nom: "Night mode", matn: "res/values-night/ katalogida qorong'u rejim uchun alohida rang sxemasi yarating.", qiyinlik: 4 }
+    ],
+    testlar: [
+      { s: "Android resurslar qaysi katalogda saqlanadi?", v: ["src/", "res/", "assets/", "lib/"], t: 1 },
+      { s: "Matn qatorlari qaysi faylda saqlanadi?", v: ["colors.xml", "dimens.xml", "strings.xml", "styles.xml"], t: 2 },
+      { s: "res/layout-land/ nima uchun?", v: ["Katta ekranlar", "Gorizontal ekran layoutlari", "Qorong'u rejim", "Matnlar"], t: 1 },
+      { s: "R.string.app_name nima?", v: ["Fayl nomi", "String resurs ID si", "Rang", "O'lcham"], t: 1 },
+      { s: "getString() metodi nima qaytaradi?", v: ["Rang", "Matn qatori", "Layout", "Drawable"], t: 1 },
+      { s: "dp (density-independent pixel) nima uchun?", v: ["Shrift uchun", "Barcha ekranlarda bir xil o'lcham uchun", "Rang uchun", "Animatsiya uchun"], t: 1 },
+      { s: "onCreateOptionsMenu() nima uchun?", v: ["Layout yaratish", "Menyu yaratish", "Dialog ochish", "Animatsiya"], t: 1 },
+      { s: "getMenuInflater().inflate() nima qiladi?", v: ["Layout yuklaydi", "Menyu XML faylini yuklaydi", "String yuklaydi", "Rang yuklaydi"], t: 1 },
+      { s: "showAsAction='ifRoom' nima bildiradi?", v: ["Har doim ko'rinadi", "Joy bo'lsa ko'rinadi", "Hech qachon ko'rinmaydi", "Faqat teginilganda"], t: 1 },
+      { s: "res/drawable-hdpi/ nima uchun?", v: ["Katta ekranlar", "Yuqori zichlikli ekranlar uchun rasmlar", "Animatsiya", "Video"], t: 1 },
+      { s: "@color/primary XML'da nima?", v: ["String resursiga havola", "Rang resursiga havola", "Drawable havola", "Layout havola"], t: 1 },
+      { s: "Resurslar konfiguratsiyaga qarab tanlanish mexanizmi nima deyiladi?", v: ["Resource merging", "Resource qualifier", "Resource inflation", "Resource binding"], t: 1 },
+      { s: "values-uz/ katalogi nima uchun?", v: ["O'zbek tili resurslari", "Rus tili", "Ingliz tili", "Umumiy resurslar"], t: 0 },
+      { s: "ContextCompat nima uchun ishlatiladi?", v: ["Eski API versiyalarida moslik", "Tezroq ishlash", "Xotira kamaytirish", "Animatsiya"], t: 0 },
+      { s: "color.xml da rang qanday yoziladi?", v: ["rgb(255,0,0)", "#FF0000", "Color.RED", "red"], t: 1 },
+      { s: "dimens.xml nima uchun?", v: ["Ranglar", "O'lchamlar (margin, padding)", "Matnlar", "Ikonalar"], t: 1 },
+      { s: "style qo'llash uchun qaysi atribut ishlatiladi?", v: ["android:theme", "style='@style/MyStyle'", "android:layout", "android:color"], t: 1 },
+      { s: "onOptionsItemSelected() qachon chaqiriladi?", v: ["Menyu ochilganda", "Menyu elementi tanlanganda", "Ilova ishga tushganda", "Layout yuklanganda"], t: 1 },
+      { s: "Vector drawable nima afzalligi?", v: ["Katta fayl hajmi", "Har qanday o'lchamda sifat yo'qotmaydi", "Tezroq yuklash", "Animatsiya uchun"], t: 1 },
+      { s: "res/assets/ va res/ farkqi nima?", v: ["Farqi yo'q", "assets/ R sinfi orqali emas, stream orqali o'qiladi", "assets/ tezroq", "res/ kattaroq"], t: 1 }
+    ]
+  },
+  {
+    id: 6,
+    nom: "Ma'lumotlarni Saqlash",
+    qisqa: "SharedPreferences, SQLite ma'lumotlar bazasi, kursorlar va ma'lumotlar bazasi hayot sikli.",
+    icon: "💾",
+    video: [
+      { title: "Android SQLite va Room Database", url: "https://youtube.com/watch?v=lmPjpo51AV8" }
+    ],
+    nazariya: [
+      { nom: "6.1. Ma'lumotlarni saqlash usullari", matn: `Android'da ma'lumotlarni saqlash usullari:
+• SharedPreferences — kichik key-value ma'lumotlar (sozlamalar)
+• Internal Storage — ilovaga xos fayllar
+• External Storage — tashqi xotira (SD karta)
+• SQLite database — tuzilgan ma'lumotlar bazasi
+• Network/Cloud — tarmoq orqali saqlash`, kod: null },
+      { nom: "6.2. SharedPreferences", matn: "Oddiy sozlamalarni saqlash:", kod: `// Saqlash
+SharedPreferences prefs = getPreferences(MODE_PRIVATE);
+SharedPreferences.Editor editor = prefs.edit();
+editor.putString("username", "Hilola");
+editor.putInt("score", 100);
+editor.putBoolean("dark_mode", true);
+editor.apply(); // yoki commit()
+
+// O'qish
+String username = prefs.getString("username", "Noma'lum");
+int score = prefs.getInt("score", 0);
+boolean darkMode = prefs.getBoolean("dark_mode", false);` },
+      { nom: "6.3–6.5. SQLite ma'lumotlar bazasi", matn: "SQLiteOpenHelper yordamida ma'lumotlar bazasi:", kod: `public class DatabaseHelper extends SQLiteOpenHelper {
+    private static final String DB_NAME = "tasks.db";
+    private static final int DB_VERSION = 1;
+
+    public DatabaseHelper(Context context) {
+        super(context, DB_NAME, null, DB_VERSION);
+    }
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE tasks (" +
+            "id INTEGER PRIMARY KEY AUTOINCREMENT," +
+            "title TEXT NOT NULL," +
+            "done INTEGER DEFAULT 0)");
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldV, int newV) {
+        db.execSQL("DROP TABLE IF EXISTS tasks");
+        onCreate(db);
+    }
+
+    // Qo'shish
+    public long addTask(String title) {
+        SQLiteDatabase db = getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put("title", title);
+        return db.insert("tasks", null, values);
+    }
+
+    // O'qish
+    public Cursor getAllTasks() {
+        return getReadableDatabase().query(
+            "tasks", null, null, null, null, null, "id DESC");
+    }
+}` },
+      { nom: "6.6. Kursorlar bilan ishlash", matn: "Cursor orqali natijalarni o'qish:", kod: `Cursor cursor = db.getAllTasks();
+while (cursor.moveToNext()) {
+    int id = cursor.getInt(cursor.getColumnIndex("id"));
+    String title = cursor.getString(cursor.getColumnIndex("title"));
+    boolean done = cursor.getInt(cursor.getColumnIndex("done")) == 1;
+    Log.d("Task", id + ": " + title + " (" + done + ")");
+}
+cursor.close(); // Kursorsni yopish muhim!` }
+    ],
+    amaliy: [
+      { nom: "Sozlamalar saqlash", matn: "SharedPreferences yordamida foydalanuvchi nomini va ilovaga kirishlar sonini saqlash va ko'rsatish ilovasini yarating.", qiyinlik: 1 },
+      { nom: "SQLite CRUD", matn: "Vazifalar ro'yxati ilovasini yarating: vazifa qo'shish, ko'rish, tahrirlash va o'chirish (to'liq CRUD). SQLiteOpenHelper ishlatish.", qiyinlik: 4 },
+      { nom: "Ma'lumotlar bazasi versiyalash", matn: "onUpgrade() metodini to'g'ri implement qiling: eski jadvalga yangi ustun qo'shing, ma'lumotlarni saqlab qoling.", qiyinlik: 3 },
+      { nom: "Search qo'shish", matn: "CRUD ilovasiga qidiruv funksiyasi qo'shing: foydalanuvchi kiritgan so'z bo'yicha vazifalarni filtrlash.", qiyinlik: 3 },
+      { nom: "Export", matn: "Ma'lumotlar bazasidagi barcha ma'lumotlarni CSV formatda tashqi xotiraga saqlash funksiyasini qo'shing.", qiyinlik: 4 }
+    ],
+    testlar: [
+      { s: "SharedPreferences qanday ma'lumotlar uchun?", v: ["Katta fayllar", "Kichik key-value juftliklari", "Rasmlar", "Video"], t: 1 },
+      { s: "editor.apply() va editor.commit() farqi?", v: ["Farqi yo'q", "apply() asinxron, commit() sinxron", "commit() asinxron", "apply() sekinroq"], t: 1 },
+      { s: "SQLiteOpenHelper nima uchun?", v: ["SQLite bazasini boshqarish uchun", "Tarmoq so'rovi", "SharedPreferences", "Fayl o'qish"], t: 0 },
+      { s: "onCreate(db) metodi qachon chaqiriladi?", v: ["Har ishga tushganda", "Baza birinchi marta yaratilganda", "Har yangilanishda", "O'chirilganda"], t: 1 },
+      { s: "onUpgrade() qachon chaqiriladi?", v: ["Birinchi o'rnatishda", "Versiya raqami oshganda", "Har safar", "Xatolikda"], t: 1 },
+      { s: "ContentValues nima uchun?", v: ["Layout yaratish", "INSERT/UPDATE uchun ma'lumot to'plami", "Kursor", "Animatsiya"], t: 1 },
+      { s: "getWritableDatabase() nima qaytaradi?", v: ["Faqat o'qish uchun baza", "Yozish mumkin bo'lgan baza", "Yangi baza", "Null"], t: 1 },
+      { s: "Kursorsni yopmaslik nima olib keladi?", v: ["Tezroq ishlash", "Xotira oqishi (memory leak)", "Hech narsa", "Bazani o'chirish"], t: 1 },
+      { s: "AUTOINCREMENT nima qiladi?", v: ["Qiymatni kamaytiradi", "Primary key'ni avtomatik oshiradi", "O'chiradi", "Indeks yaratadi"], t: 1 },
+      { s: "cursor.moveToNext() nima qaytaradi?", v: ["Qator mazmuni", "True/False (keyingi qator bor yoki yo'q)", "Qator soni", "NULL"], t: 1 },
+      { s: "cursor.close() nima uchun zarur?", v: ["Tezroq ishlash", "Resurslarni bo'shatish", "Ma'lumot saqlash", "Baza yopish"], t: 1 },
+      { s: "db.query() necha parametr oladi?", v: ["3", "5", "7", "9"], t: 2 },
+      { s: "MODE_PRIVATE SharedPreferences'da nima?", v: ["Boshqa ilovalar ham o'qiy oladi", "Faqat shu ilova o'qiy oladi", "Umumiy", "O'chirish mumkin emas"], t: 1 },
+      { s: "SQLite'da PRIMARY KEY nima?", v: ["Indeks", "Noyob identifikator", "Kalit so'z", "Parol"], t: 1 },
+      { s: "TEXT ma'lumot turi SQLite'da nima?", v: ["Raqam", "Matn qatori", "Mantiqiy", "Fayl"], t: 1 },
+      { s: "INTEGER ma'lumot turi SQLite'da nima?", v: ["Matn", "Butun son", "Haqiqiy son", "BLOB"], t: 1 },
+      { s: "DROP TABLE nima qiladi?", v: ["Jadvalni bo'shatadi", "Jadvalni o'chiradi", "Indeks o'chiradi", "Qator o'chiradi"], t: 1 },
+      { s: "getColumnIndex() nima qaytaradi?", v: ["Ustun qiymati", "Ustun indeksi raqami", "Ustun nomi", "Qator soni"], t: 1 },
+      { s: "db.delete() metodi nima qiladi?", v: ["Baza o'chiradi", "Jadvaldan qatorlar o'chiradi", "Fayl o'chiradi", "Indeks o'chiradi"], t: 1 },
+      { s: "db.update() metodi nima qiladi?", v: ["Versiya yangilaydi", "Jadvaldagi qatorlarni yangilaydi", "Baza yaratadi", "Ustun qo'shadi"], t: 1 }
+    ]
+  },
+  {
+    id: 7,
+    nom: "Ma'lumotlar Omboridan Foydalanadigan Dasturga Misol",
+    qisqa: "Kengaytirilgan vazifalar ro'yxati ilovasi: CRUD, adapter, ListView va faolliklar o'zaro ta'siri.",
+    icon: "📋",
+    video: [
+      { title: "Android ListView va SQLite", url: "https://youtube.com/watch?v=Fw5hYYGj_wY" }
+    ],
+    nazariya: [
+      { nom: "7.1. Ilova tavsifi", matn: "Bu bobda to'liq vazifalar ro'yxati (To-Do list) ilovasi yaratiladi. Ilova quyidagi imkoniyatlarga ega:\n• Vazifalar ro'yxatini ko'rish (ListView)\n• Yangi vazifa qo'shish\n• Vazifani tahrirlash\n• Vazifani o'chirish\n• Ma'lumotlar SQLite'da saqlanadi", kod: null },
+      { nom: "7.3–7.4. Asosiy faollik interfeysi", matn: "ListView bilan asosiy ekran:", kod: `// Asosiy layout
+<LinearLayout ...>
+    <ListView android:id="@+id/tasks_list" .../>
+    <FloatingActionButton android:id="@+id/fab_add" .../>
+</LinearLayout>
+
+// Activity'da ro'yxatni yuklash
+ListView listView = (ListView) findViewById(R.id.tasks_list);
+Cursor cursor = dbHelper.getAllTasks();
+SimpleCursorAdapter adapter = new SimpleCursorAdapter(
+    this,
+    android.R.layout.simple_list_item_2,
+    cursor,
+    new String[]{"title", "done"},
+    new int[]{android.R.id.text1, android.R.id.text2},
+    0
+);
+listView.setAdapter(adapter);` },
+      { nom: "7.9–7.10. Faolliklar o'zaro ta'siri", matn: "Tahrirlash faolligidan natija olish:", kod: `// Tahrirlash faolligini chaqirish
+Intent intent = new Intent(this, EditTaskActivity.class);
+intent.putExtra("task_id", taskId);
+intent.putExtra("task_title", taskTitle);
+startActivityForResult(intent, EDIT_REQUEST);
+
+// Natijani qabul qilish
+@Override
+protected void onActivityResult(int req, int res, Intent data) {
+    if (req == EDIT_REQUEST && res == RESULT_OK) {
+        String newTitle = data.getStringExtra("new_title");
+        long id = data.getLongExtra("task_id", -1);
+        dbHelper.updateTask(id, newTitle);
+        refreshList(); // Ro'yxatni yangilash
+    }
+}` }
+    ],
+    amaliy: [
+      { nom: "To-Do ilova", matn: "To'liq To-Do list ilovasini yarating: qo'shish, ko'rish, tahrirlash, o'chirish. SQLite bilan. ListView yoki RecyclerView ishlatish.", qiyinlik: 5 },
+      { nom: "Qidiruv", matn: "To-Do ilovaga SearchView qo'shing. Foydalanuvchi yozishi bilan ro'yxat filtrlangan bo'lsin.", qiyinlik: 3 },
+      { nom: "Saralash", matn: "Ro'yxatni sana, nom, bajarilganlik bo'yicha saralash imkoniyatini qo'shing (menyu orqali).", qiyinlik: 3 },
+      { nom: "Arxivlash", matn: "Bajarilgan vazifalarni arxivlash va alohida ko'rish imkoniyatini qo'shing.", qiyinlik: 4 },
+      { nom: "Swipe to delete", matn: "ItemTouchHelper yordamida chapga suring va o'chiring (swipe-to-delete) funksiyasini qo'shing.", qiyinlik: 4 }
+    ],
+    testlar: [
+      { s: "ListView nima?", v: ["Bitta element", "Aylantiriladigan elementlar ro'yxati", "GridView", "CardView"], t: 1 },
+      { s: "Adapter nima uchun?", v: ["Ma'lumot va interfeys orasida ko'prik", "Ma'lumot bazasi", "Intent", "Layout"], t: 0 },
+      { s: "SimpleCursorAdapter nima uchun?", v: ["Rasm ko'rsatish", "Cursor ma'lumotlarini ListView'ga bog'lash", "Intent yaratish", "Animatsiya"], t: 1 },
+      { s: "notifyDataSetChanged() nima qiladi?", v: ["Baza yangilaydi", "Adapterni ma'lumot o'zgarganidan xabardor qiladi", "Intent yuboradi", "Layout yaratadi"], t: 1 },
+      { s: "FloatingActionButton nima?", v: ["Oddiy tugma", "Suzuvchi yumaloq tugma (Material Design)", "Menyu", "Dialog"], t: 1 },
+      { s: "startActivityForResult() va startActivity() farqi?", v: ["Farqi yo'q", "Birinchisi natija qaytaradi", "Ikkinchisi tezroq", "Birinchisi eski"], t: 1 },
+      { s: "CRUD qisqartmasining to'liq nomi?", v: ["Create Read Update Delete", "Copy Remove Undo Delete", "Create Run Undo Deploy", "Check Read Use Debug"], t: 0 },
+      { s: "RecyclerView va ListView farqi?", v: ["Farqi yo'q", "RecyclerView yangi va samaraliroq", "ListView yangi", "RecyclerView og'irroq"], t: 1 },
+      { s: "ViewHolder pattern nima uchun?", v: ["Animatsiya", "Har elementda findViewById() qayta chaqirmaslik", "Ma'lumot saqlash", "Layout"], t: 1 },
+      { s: "getItem() adaptera nima qaytaradi?", v: ["Element o'lchami", "Ko'rsatilgan pozitsiyadagi ma'lumot", "Layout", "View"], t: 1 },
+      { s: "onItemClick() qachon chaqiriladi?", v: ["Ro'yxat yuklananda", "Element bosilganda", "Ilova ochilganda", "Ma'lumot o'zgarganda"], t: 1 },
+      { s: "CursorAdapter onBindViewHolder rolini kim bajaradi?", v: ["newView()", "bindView()", "getView()", "createView()"], t: 1 },
+      { s: "swapCursor() nima qiladi?", v: ["Adapter o'chiradi", "Eski kursorno yopadi va yangisini qo'yadi", "Ma'lumot qo'shadi", "Layout almashtiradi"], t: 1 },
+      { s: "ItemTouchHelper nima uchun?", v: ["Animatsiya", "Suring va tashlang (swipe/drag) imkoniyati", "Qidiruv", "Saralash"], t: 1 },
+      { s: "Ro'yxat elementini qanday yangilash mumkin?", v: ["Ilovani qayta ishga tushirish", "notifyDataSetChanged() yoki DiffUtil", "Activity qayta yaratish", "Layout inflate"], t: 1 },
+      { s: "putExtra() va getStringExtra() juftligi nima uchun?", v: ["Layout uzatish", "Faolliklar orasida ma'lumot uzatish", "Baza so'rovi", "Animatsiya"], t: 1 },
+      { s: "AlertDialog nima?", v: ["Layout turi", "Tasdiqlash uchun dialog oyna", "Animatsiya", "Intent turi"], t: 1 },
+      { s: "Kontekst menyu qachon ochiladi?", v: ["Oddiy bosishda", "Uzoq bosishda (long click)", "Silkiganda", "Ekran aylantirilganda"], t: 1 },
+      { s: "registerForContextMenu() nima qiladi?", v: ["Menyu yaratadi", "View'ga kontekst menyu ulaydi", "Intent yuboradi", "View yashiradi"], t: 1 },
+      { s: "LayoutInflater nima uchun?", v: ["Animatsiya", "XML layoutni dasturiy View obyektiga aylantirish", "Baza", "Intent"], t: 1 }
+    ]
+  },
+  {
+    id: 8,
+    nom: "Asinxron Bajarilish",
+    qisqa: "Asinxron bajarish mexanizmlari, Handler sinfi, xabarlar navbati va AsyncTask.",
+    icon: "⚡",
+    video: [
+      { title: "Android Async, Coroutines va Threading", url: "https://youtube.com/watch?v=OfnH5FBSmKo" }
+    ],
+    nazariya: [
+      { nom: "8.1. Asinxron bajarish zarurati", matn: `Android'da asosiy (UI) thread'da uzoq davom etuvchi operatsiyalar (tarmoq so'rovi, baza operatsiyalari) bajarib bo'lmaydi — bu ilovani "Boshqaruvsiz" (ANR — Application Not Responding) qiladi.
+
+Asinxron bajarish yechimlar:
+• Handler + Thread — asosiy yondashuv
+• AsyncTask — soddalashtirilgan (eskirgan, lekin o'rgatish uchun muhim)
+• RxJava — reaktiv dasturlash
+• Kotlin Coroutines — zamonaviy yondashuv`, kod: null },
+      { nom: "8.2–8.3. Handler sinfi", matn: "Handler yordamida thread'lar orasida xabar almashish:", kod: `// UI thread'iga xabar yuborish
+Handler uiHandler = new Handler(Looper.getMainLooper());
+
+// Fon thread'idan UI yangilash
+new Thread(() -> {
+    // Uzoq operatsiya (tarmoq, hisob-kitob)
+    String result = fetchDataFromNetwork();
+
+    // UI thread'iga qaytish
+    uiHandler.post(() -> {
+        textView.setText(result);
+        progressBar.setVisibility(View.GONE);
+    });
+}).start();
+
+// Kechiktirib bajarish
+uiHandler.postDelayed(() -> {
+    // 2 soniyadan so'ng bajariladi
+    showNotification();
+}, 2000);` },
+      { nom: "8.4–8.5. AsyncTask", matn: "Asinxron vazifa (eskirgan, lekin muhim tushuncha):", kod: `class DownloadTask extends AsyncTask<String, Integer, String> {
+
+    @Override
+    protected void onPreExecute() {
+        // UI thread: boshlanishida
+        progressBar.setVisibility(View.VISIBLE);
+    }
+
+    @Override
+    protected String doInBackground(String... urls) {
+        // Fon thread'i: asosiy ish
+        String url = urls[0];
+        // Yuklab olish...
+        publishProgress(50); // 50% progress
+        return downloadContent(url);
+    }
+
+    @Override
+    protected void onProgressUpdate(Integer... progress) {
+        // UI thread: jarayon yangilash
+        progressBar.setProgress(progress[0]);
+    }
+
+    @Override
+    protected void onPostExecute(String result) {
+        // UI thread: tugaganida
+        progressBar.setVisibility(View.GONE);
+        textView.setText(result);
+    }
+}
+
+// Ishga tushirish
+new DownloadTask().execute("https://example.com/data");` }
+    ],
+    amaliy: [
+      { nom: "Progressli yuklab olish", matn: "AsyncTask yordamida progressBar ko'rsatib, simülatsiya (Thread.sleep) yordamida uzoq operatsiya bajaring.", qiyinlik: 3 },
+      { nom: "Taymer", matn: "Handler.postDelayed() yordamida har soniya yangilanadigan taymer yarating.", qiyinlik: 2 },
+      { nom: "Fon service", matn: "IntentService yordamida fonda ma'lumot yuklovchi va natijani broadcast orqali Activity'ga yuboruvchi ilova yarating.", qiyinlik: 4 },
+      { nom: "UI thread qoidasi", matn: "UI elementni fon thread'idan yangilashga harakat qiling (xatolik bo'ladi). Keyin Handler yordamida to'g'rilang.", qiyinlik: 2 },
+      { nom: "Parallel operatsiyalar", matn: "Bir vaqtda 3 ta parallel AsyncTask ishga tushiring, barchasini tugashini kuting va umumiy natijani ko'rsating.", qiyinlik: 4 }
+    ],
+    testlar: [
+      { s: "ANR nima?", v: ["Android Notification Receiver", "Application Not Responding", "Async Network Request", "Android Native Runtime"], t: 1 },
+      { s: "UI thread'da uzoq operatsiya nima qiladi?", v: ["Tezroq ishlaydi", "ANR chiqaradi", "Fonga o'tadi", "Avtomatik asinxron bo'ladi"], t: 1 },
+      { s: "Handler nima uchun?", v: ["Ma'lumot saqlash", "Thread'lar orasida xabar almashish", "Layout yaratish", "Baza so'rovi"], t: 1 },
+      { s: "Looper.getMainLooper() nima?", v: ["Yangi thread", "Asosiy UI thread'ining Looper'i", "Fon thread", "Timer"], t: 1 },
+      { s: "AsyncTask.doInBackground() qaysi thread'da ishlaydi?", v: ["UI thread", "Fon thread'i", "Main thread", "Service thread"], t: 1 },
+      { s: "publishProgress() nima uchun?", v: ["Natija qaytarish", "Jarayon haqida UI'ga xabar berish", "Thread to'xtatish", "Error chiqarish"], t: 1 },
+      { s: "onPostExecute() qaysi thread'da ishlaydi?", v: ["Fon thread'i", "UI (main) thread'i", "Service thread", "Yangi thread"], t: 1 },
+      { s: "Thread.sleep(1000) nima qiladi?", v: ["1 soniya kechiktirib keyingi kodga o'tadi", "Thread'ni o'ldiradi", "UI yangilaydi", "Hech narsa"], t: 0 },
+      { s: "handler.post() va handler.postDelayed() farqi?", v: ["Farqi yo'q", "postDelayed kechikish bilan bajaradi", "post fon thread'ida", "postDelayed bir marta"], t: 1 },
+      { s: "onPreExecute() qachon chaqiriladi?", v: ["doInBackground dan so'ng", "doInBackground dan oldin", "onPostExecute dan so'ng", "Har doim"], t: 1 },
+      { s: "AsyncTask'ning parametrlari (<Params, Progress, Result>) nima?", v: ["Kirish, holat, chiqish turi", "Tarmoq, baza, fayl", "Thread, looper, handler", "Input, UI, output"], t: 0 },
+      { s: "execute() metodi nima qiladi?", v: ["Thread to'xtatadi", "AsyncTask'ni ishga tushiradi", "UI yangilaydi", "Baza ochadi"], t: 1 },
+      { s: "cancel(true) nima qiladi?", v: ["Yakunlaydi", "AsyncTask'ni bekor qiladi", "Pauza qiladi", "Qayta ishga tushiradi"], t: 1 },
+      { s: "isCancelled() nima qaytaradi?", v: ["int", "boolean", "String", "void"], t: 1 },
+      { s: "Kotlin Coroutines qanday afzallik beradi?", v: ["Eskiroq kod", "Sodda va samarali asinxron kod", "Sekinroq", "Xotira ko'p"], t: 1 },
+      { s: "MessageQueue nima?", v: ["Ma'lumot bazasi", "Handler'ga yuborilgan xabarlar navbati", "Tarmoq xabarlari", "Intent navbati"], t: 1 },
+      { s: "runOnUiThread() nima qiladi?", v: ["Fon thread yaratadi", "Kodni UI thread'iga yuboradi", "Thread o'ldiradi", "Handler yaratadi"], t: 1 },
+      { s: "Thread safety nima?", v: ["Thread tezligi", "Ko'p thread'da xavfsiz ishlash", "Thread soni", "Thread xotirasi"], t: 1 },
+      { s: "IntentService nima?", v: ["Oddiy faollik", "Fon thread'da ishlovchi xizmat", "Intent turi", "Content Provider"], t: 1 },
+      { s: "AsyncTask nima uchun eskirgan (deprecated)?", v: ["Sekin", "Xotira oqishi xavfi va boshqaruv qiyinligi", "Eski Android", "Java muammo"], t: 1 }
+    ]
+  },
+  {
+    id: 9,
+    nom: "Kontent Provayderlar",
+    qisqa: "Content Provider'lar vazifasi, standart provider'lar, URI va asinxron ma'lumot yuklash.",
+    icon: "🔗",
+    video: [
+      { title: "Android Content Providers to'plami", url: "https://youtube.com/playlist?list=PLmry8Xfj6opxDRqS2Q5LT6CKbPjlsUUGW" }
+    ],
+    nazariya: [
+      { nom: "9.1. Kontent provayderlar vazifasi", matn: `Content Provider — boshqa ilovalarga ma'lumotlarga kirishni ta'minlovchi Android komponenti.
+
+Asosiy afzalliklari:
+• Ilovalar orasida ma'lumot almashish
+• Ma'lumot manbai turini yashirish (SQLite, fayl, tarmoq)
+• Ruxsatlar (permissions) orqali kirishni boshqarish
+• Standart URI interfeysi
+
+Standart Content Provider'lar:
+• ContactsContract — kontaktlar
+• MediaStore — rasm, video, musiqa
+• CalendarContract — taqvim
+• CallLog — qo'ng'iroqlar tarixi`, kod: null },
+      { nom: "9.2. Standart kontent provayderga misol", matn: "Kontaktlardan ma'lumot o'qish:", kod: `// Ruxsat so'rash (manifest'da)
+<uses-permission android:name="android.permission.READ_CONTACTS"/>
+
+// Kontaktlarni o'qish
+Cursor cursor = getContentResolver().query(
+    ContactsContract.Contacts.CONTENT_URI,  // URI
+    new String[]{ContactsContract.Contacts.DISPLAY_NAME}, // ustunlar
+    null,    // WHERE
+    null,    // WHERE parametrlari
+    ContactsContract.Contacts.DISPLAY_NAME + " ASC" // ORDER BY
+);
+
+while (cursor != null && cursor.moveToNext()) {
+    String name = cursor.getString(
+        cursor.getColumnIndex(ContactsContract.Contacts.DISPLAY_NAME));
+    Log.d("Contact", name);
+}
+if (cursor != null) cursor.close();` },
+      { nom: "9.3–9.4. O'z Content Provider yaratish", matn: "Maxsus Content Provider:", kod: `public class TasksProvider extends ContentProvider {
+    private static final String AUTHORITY =
+        "ru.ac.uniyar.tasks.provider";
+    private static final Uri CONTENT_URI =
+        Uri.parse("content://" + AUTHORITY + "/tasks");
+
+    private DatabaseHelper dbHelper;
+
+    @Override
+    public boolean onCreate() {
+        dbHelper = new DatabaseHelper(getContext());
+        return true;
+    }
+
+    @Override
+    public Cursor query(Uri uri, String[] projection,
+            String selection, String[] selectionArgs, String sortOrder) {
+        return dbHelper.getReadableDatabase().query(
+            "tasks", projection, selection, selectionArgs,
+            null, null, sortOrder);
+    }
+
+    @Override
+    public Uri insert(Uri uri, ContentValues values) {
+        long id = dbHelper.getWritableDatabase()
+            .insert("tasks", null, values);
+        return ContentUris.withAppendedId(CONTENT_URI, id);
+    }
+    // ... update(), delete(), getType()
+}` },
+      { nom: "9.5. Asinxron yuklash (CursorLoader)", matn: "LoaderManager orqali asinxron ma'lumot yuklash:", kod: `// LoaderCallbacks implement qilish
+public class MainActivity extends Activity
+        implements LoaderManager.LoaderCallbacks<Cursor> {
+
+    @Override
+    public Loader<Cursor> onCreateLoader(int id, Bundle args) {
+        return new CursorLoader(this,
+            TasksProvider.CONTENT_URI,
+            null, null, null, null);
+    }
+
+    @Override
+    public void onLoadFinished(Loader<Cursor> loader, Cursor data) {
+        adapter.swapCursor(data);
+    }
+
+    @Override
+    public void onLoaderReset(Loader<Cursor> loader) {
+        adapter.swapCursor(null);
+    }
+}` }
+    ],
+    amaliy: [
+      { nom: "Kontaktlarni ko'rsatish", matn: "READ_CONTACTS ruxsati bilan qurilmadagi kontaktlarni ro'yxatda ko'rsatuvchi ilova yarating.", qiyinlik: 3 },
+      { nom: "Rasm tanlash", matn: "MediaStore.Images orqali qurilmadagi rasmlar galereysini ko'rsating. Rasm bosilganda to'liq ko'rsating.", qiyinlik: 3 },
+      { nom: "O'z Content Provider", matn: "Vazifalar uchun to'liq Content Provider yarating: CRUD operatsiyalari, URI matching, MIME turlar.", qiyinlik: 5 },
+      { nom: "CursorLoader", matn: "CursorLoader yordamida Content Provider'dan asinxron ma'lumot yuklovchi va RecyclerView'da ko'rsatuvchi ilova yarating.", qiyinlik: 4 },
+      { nom: "Ruxsatlar", matn: "Runtime permissions (Android 6.0+) API yordamida CAMERA ruxsatini so'rab, ruxsat berilganda kamerani ochuvchi ilova yarating.", qiyinlik: 3 }
+    ],
+    testlar: [
+      { s: "Content Provider nima?", v: ["Faollik turi", "Ilovalar orasida ma'lumot almashish komponenti", "Xizmat", "Tarmoq komponenti"], t: 1 },
+      { s: "Content URI formati qanday?", v: ["http://...", "content://authority/table", "file://...", "data://..."], t: 1 },
+      { s: "getContentResolver() nima qaytaradi?", v: ["Database", "Content Provider bilan ishlash ob'yekti", "Intent", "Context"], t: 1 },
+      { s: "ContactsContract nima?", v: ["Kamera", "Standart kontaktlar Content Provider", "Taqvim", "SMS"], t: 1 },
+      { s: "MediaStore nima uchun?", v: ["Kontaktlar", "Rasm, video, musiqa katalogi", "SMS", "Qo'ng'iroqlar"], t: 1 },
+      { s: "ContentValues nima?", v: ["Layout", "Ma'lumot juftliklari to'plami", "Intent", "Cursor"], t: 1 },
+      { s: "ContentUris.withAppendedId() nima qiladi?", v: ["URI yaratadi", "URI'ga ID qo'shadi", "URI o'chiradi", "URI tekshiradi"], t: 1 },
+      { s: "UriMatcher nima uchun?", v: ["URI yaratish", "URI pattern bo'yicha mos kod aniqlash", "Ruxsat tekshirish", "Ma'lumot yuklash"], t: 1 },
+      { s: "CursorLoader nima afzalligi?", v: ["Tezroq", "UI thread'ni bloklamasdan ma'lumot yuklash", "Kamroq kod", "Eski API"], t: 1 },
+      { s: "onLoadFinished() qachon chaqiriladi?", v: ["Loader yaratilganda", "Ma'lumot tayyor bo'lganda", "Xatolikda", "Loader bekor qilinganda"], t: 1 },
+      { s: "swapCursor() nima qiladi?", v: ["Bazani almashtiradi", "Adapterdagi kursoni yangilaydi", "Intent yuboradi", "View yangilaydi"], t: 1 },
+      { s: "WRITE_CONTACTS ruxsati nima uchun?", v: ["Kontaktlarni o'qish", "Kontaktlarni yozish/tahrirlash", "Kamera", "Internet"], t: 1 },
+      { s: "Content Provider getType() nima qaytaradi?", v: ["URI", "MIME turi", "Cursor", "int"], t: 1 },
+      { s: "vnd.android.cursor.dir/ MIME turi nima bildiradi?", v: ["Bitta element", "Ko'p elementlar ro'yxati", "Fayl", "Rasm"], t: 1 },
+      { s: "vnd.android.cursor.item/ MIME turi nima bildiradi?", v: ["Ko'p element", "Bitta element", "Video", "Audio"], t: 1 },
+      { s: "ContentObserver nima uchun?", v: ["Ma'lumot saqlash", "Ma'lumot o'zgarishlarini kuzatish", "Animatsiya", "Layout"], t: 1 },
+      { s: "notifyChange() nima qiladi?", v: ["Ma'lumot o'chiradi", "Ma'lumot o'zgarganidan kuzatuvchilarni xabardor qiladi", "Intent yuboradi", "Cursor yopadi"], t: 1 },
+      { s: "Android 6.0+ da ruxsatlar qanday so'raladi?", v: ["Faqat manifest'da", "Faqat o'rnatishda", "Runtime (ishga tushirib so'rash)", "So'ralmas"], t: 2 },
+      { s: "requestPermissions() nima qiladi?", v: ["Ruxsat beradi", "Foydalanuvchidan ruxsat so'raydi", "Ruxsat tekshiradi", "Ruxsat o'chiradi"], t: 1 },
+      { s: "onRequestPermissionsResult() qachon chaqiriladi?", v: ["So'rovdan oldin", "Foydalanuvchi javob berganidan keyin", "Ilova ochilganda", "Har doim"], t: 1 }
+    ]
+  }
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let currentMavzu = 1;
+let currentTab = 'nazariya';
+let testState = {
+  questions: [],
+  answers: {},
+  submitted: false
+};
+let completedTopics = JSON.parse(localStorage.getItem('completed_topics') || '[]');
+// Store per-mavzu scores: { mavzuId: scorePercent }
+let mavzuScores = JSON.parse(localStorage.getItem('mavzu_scores') || '{}');
+
+// ============================================================
+// INIT
+// ============================================================
+window.onload = () => {
+  renderTopicGrid();
+  updateProgress();
+};
+
+function renderTopicGrid() {
+  const grid = document.getElementById('topic-grid');
+  grid.innerHTML = mavzular.map(m => `
+    <div class="topic-card" onclick="showMavzu(${m.id})">
+      <div class="topic-num">MAVZU ${String(m.id).padStart(2,'0')}</div>
+      <h3>${m.icon} ${m.nom}</h3>
+    </div>
+  `).join('');
+}
+
+function updateProgress() {
+  const count = completedTopics.length;
+  document.getElementById('progress-text').textContent = `${count} / 9`;
+  document.getElementById('progress-fill').style.width = (count / 9 * 100) + '%';
+  const certBtn = document.getElementById('cert-btn-wrap');
+  if (certBtn) certBtn.style.display = count === 9 ? 'block' : 'none';
+}
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + pageId).classList.add('active');
+
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+
+  const titles = {
+    home: '🏠 Bosh sahifa',
+    kirish: '📘 Kirish',
+    adabiyotlar: '📄 Adabiyotlar',
+    muallif: 'ℹ️ Muallif haqida'
+  };
+  document.getElementById('page-title').textContent = titles[pageId] || pageId;
+
+  if (window.innerWidth < 900) closeSidebar();
+  window.scrollTo(0, 0);
+}
+
+function showMavzu(id) {
+  currentMavzu = id;
+  const m = mavzular[id - 1];
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-mavzu').classList.add('active');
+  document.getElementById('page-title').textContent = `Mavzu ${id}: ${m.nom}`;
+
+  // Update sidebar
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const navItems = document.querySelectorAll('.nav-item');
+  navItems.forEach(n => {
+    if (n.textContent.includes(m.nom.substring(0, 15))) n.classList.add('active');
+  });
+
+  // Render header
+  document.getElementById('mavzu-header').innerHTML = `
+    <div class="mavzu-header-info">
+      <div style="font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);font-weight:700;margin-bottom:6px;">
+        MAVZU ${String(id).padStart(2,'0')} / 09
+      </div>
+      <h2>${m.icon} ${m.nom}</h2>
+    </div>
+    <div class="mavzu-actions">
+      ${id > 1 ? `<button class="btn btn-ghost" onclick="showMavzu(${id-1})">← Oldingi</button>` : ''}
+      ${id < 9 ? `<button class="btn btn-ghost" onclick="showMavzu(${id+1})">Keyingi →</button>` : ''}
+    </div>
+  `;
+
+  // Set default tab
+  switchTab('nazariya');
+
+  // Render tabs
+  renderNazariya(m);
+  renderAmaliy(m);
+  renderTest(m);
+  renderVideo(m);
+
+  if (window.innerWidth < 900) closeSidebar();
+  window.scrollTo(0, 0);
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  event && event.target && event.target.classList && event.target.classList.add('active');
+
+  // Find and activate the right tab button
+  document.querySelectorAll('.tab').forEach(t => {
+    if (t.getAttribute('onclick') && t.getAttribute('onclick').includes(tab)) {
+      t.classList.add('active');
+    }
+  });
+}
+
+// ============================================================
+// NAZARIYA
+// ============================================================
+function renderNazariya(m) {
+  document.getElementById('tab-nazariya').innerHTML = m.nazariya.map((n, i) => `
+    <div class="nazariya-section">
+      <div class="nazariya-toggle" onclick="toggleNazariya(this)" ${i===0?'':''}> 
+        <h4><span style="color:var(--accent);font-family:'Space Mono',monospace;">${m.id}.${i+1}</span> ${n.nom.replace(/^\d+\.\d+\.\s*/,'')}</h4>
+        <span class="arrow">▼</span>
+      </div>
+      <div class="nazariya-body ${i===0?'open':''}">
+        ${n.matn.split('\n').map(line => line.trim() ? `<p>${line}</p>` : '').join('')}
+        ${n.kod ? `<div class="code-block"><span class="code-lang">Java / XML</span><pre>${escHtml(n.kod)}</pre></div>` : ''}
+      </div>
+    </div>
+  `).join('');
+
+  // Open first
+  const firstToggle = document.querySelector('.nazariya-toggle');
+  if (firstToggle) firstToggle.classList.add('open');
+}
+
+function toggleNazariya(el) {
+  el.classList.toggle('open');
+  const body = el.nextElementSibling;
+  body.classList.toggle('open');
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ============================================================
+// AMALIY
+// ============================================================
+function renderAmaliy(m) {
+  document.getElementById('tab-amaliy').innerHTML = m.amaliy.map((a, i) => `
+    <div class="amaliy-task">
+      <div class="task-header">
+        <span class="task-num">TOPSHIRIQ ${i+1}</span>
+        <div class="difficulty">
+          ${[1,2,3,4,5].map(d => `<div class="dot ${d <= a.qiyinlik ? 'filled' : ''}"></div>`).join('')}
+        </div>
+      </div>
+      <h4>${a.nom}</h4>
+      <p>${a.matn}</p>
+      ${a.kod ? `<div class="code-block" style="margin-top:12px;"><pre>${escHtml(a.kod)}</pre></div>` : ''}
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// TEST
+// ============================================================
+function renderTest(m) {
+  // Pick 20 random questions
+  let pool = [...m.testlar];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  testState.questions = pool.slice(0, 20);
+  testState.answers = {};
+  testState.submitted = false;
+
+  renderTestUI();
+}
+
+function renderTestUI() {
+  const qs = testState.questions;
+  document.getElementById('tab-test').innerHTML = `
+    <div class="test-info">
+      <div class="test-info-item"><div class="tval">20</div><div class="tlabel">Savollar</div></div>
+      <div class="test-divider"></div>
+      <div class="test-info-item"><div class="tval">4</div><div class="tlabel">Variantlar</div></div>
+      <div class="test-divider"></div>
+      <div class="test-info-item"><div class="tval" id="answered-count">0</div><div class="tlabel">Javob berildi</div></div>
+    </div>
+    ${qs.map((q, qi) => `
+      <div class="question-card" id="qcard-${qi}">
+        <div class="question-num">SAVOL ${qi+1}</div>
+        <div class="question-text">${q.s}</div>
+        <div class="options">
+          ${q.v.map((opt, oi) => `
+            <div class="option" onclick="selectAnswer(${qi}, ${oi})" id="opt-${qi}-${oi}">
+              <div class="option-letter">${['A','B','C','D'][oi]}</div>
+              <span>${opt}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `).join('')}
+    <div class="test-nav">
+      <button class="btn btn-ghost" onclick="renderTest(mavzular[currentMavzu-1])">🔄 Yangi test</button>
+      <button class="btn btn-primary" onclick="submitTest()" id="submit-btn">✅ Natijani ko'rish</button>
+    </div>
+    <div id="test-result" style="display:none;"></div>
+  `;
+}
+
+function selectAnswer(qi, oi) {
+  if (testState.submitted) return;
+  testState.answers[qi] = oi;
+  document.querySelectorAll(`#qcard-${qi} .option`).forEach(o => o.classList.remove('selected'));
+  document.getElementById(`opt-${qi}-${oi}`).classList.add('selected');
+  document.getElementById('answered-count').textContent = Object.keys(testState.answers).length;
+}
+
+function submitTest() {
+  testState.submitted = true;
+  let correct = 0;
+  testState.questions.forEach((q, qi) => {
+    const answer = testState.answers[qi];
+    if (answer !== undefined) {
+      if (answer === q.t) {
+        correct++;
+        document.getElementById(`opt-${qi}-${answer}`).classList.add('correct');
+      } else {
+        document.getElementById(`opt-${qi}-${answer}`).classList.add('wrong');
+      }
+      // Show correct
+      document.getElementById(`opt-${qi}-${q.t}`).classList.add('correct');
+    } else {
+      // Show correct for unanswered
+      document.getElementById(`opt-${qi}-${q.t}`).classList.add('correct');
+    }
+  });
+
+  const score = Math.round(correct / 20 * 100);
+  const scoreClass = score >= 86 ? 'excellent' : score >= 70 ? 'good' : 'fail';
+  const comment = score >= 86 ? "A'lo! Mavzuni yaxshi o'zlashtirdingiz!" :
+                  score >= 70 ? "Yaxshi! Biroz mashq qilsangiz yanada yaxshi bo'ladi." :
+                  "Qoniqarli emas. Nazariyani qayta o'qing.";
+
+  // Save score for this mavzu (keep best score)
+  const prev = mavzuScores[currentMavzu] || 0;
+  if (score > prev) {
+    mavzuScores[currentMavzu] = score;
+    localStorage.setItem('mavzu_scores', JSON.stringify(mavzuScores));
+  }
+
+  const result = document.getElementById('test-result');
+  result.style.display = 'block';
+  result.innerHTML = `
+    <div class="result-card">
+      <div style="font-size:32px;">📊</div>
+      <div class="result-score ${scoreClass}">${score}%</div>
+      <div class="result-label">${comment}</div>
+      <div class="result-sub">Mavzu ${currentMavzu} testi</div>
+      <div class="result-detail">
+        <div class="result-detail-item"><div class="rv" style="color:var(--success)">${correct}</div><div class="rl">To'g'ri</div></div>
+        <div class="result-detail-item"><div class="rv" style="color:var(--danger)">${20-correct}</div><div class="rl">Noto'g'ri</div></div>
+        <div class="result-detail-item"><div class="rv" style="color:var(--accent)">${Object.keys(testState.answers).length}</div><div class="rl">Javob berildi</div></div>
+      </div>
+      <button class="btn btn-primary" onclick="renderTest(mavzular[currentMavzu-1])" style="margin-top:8px;">🔄 Qayta urinish</button>
+    </div>
+  `;
+  result.scrollIntoView({ behavior: 'smooth' });
+
+  if (score >= 70) markDone(currentMavzu, true);
+}
+
+// ============================================================
+// VIDEO - YouTube link (tashqi havola)
+// ============================================================
+function renderVideo(m) {
+  document.getElementById('tab-video').innerHTML = m.video.map((v, i) => `
+    <div class="video-card" style="margin-bottom:14px;">
+      <div class="video-info">
+        <h4>🎬 Video ${i+1}: ${v.title}</h4>
+        <p>YouTube video darslik • Mavzu ${m.id} bo'yicha</p>
+        <a href="${v.url}" target="_blank" rel="noopener">
+          ▶ YouTube'da ko'rish
+        </a>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ============================================================
+// AUDIO — removed
+// ============================================================
+
+// ============================================================
+// CERTIFICATE SYSTEM
+// ============================================================
+function checkAllDone() {
+  return mavzular.every(m => completedTopics.includes(m.id));
+}
+
+function showCertificatePrompt() {
+  // Show modal asking for name
+  const modal = document.createElement('div');
+  modal.id = 'cert-modal';
+  modal.style.cssText = `
+    position:fixed;inset:0;z-index:9999;
+    background:rgba(0,0,0,0.75);
+    display:flex;align-items:center;justify-content:center;
+    padding:20px;
+  `;
+  modal.innerHTML = `
+    <div style="
+      background:var(--card);border:1px solid var(--border);
+      border-radius:20px;padding:40px 36px;
+      max-width:460px;width:100%;text-align:center;
+      animation:fadeIn 0.35s ease;
+    ">
+      <div style="font-size:52px;margin-bottom:16px;">🎓</div>
+      <h2 style="font-size:22px;font-weight:900;margin-bottom:8px;
+        background:linear-gradient(90deg,#fff,var(--accent));
+        -webkit-background-clip:text;-webkit-text-fill-color:transparent;">
+        Tabriklaymiz!
+      </h2>
+      <p style="color:var(--text2);font-size:14px;margin-bottom:24px;line-height:1.7;">
+        Siz <strong style="color:var(--text)">Mobil Ilovalar Yaratish</strong> fanining barcha 9 ta mavzusini muvaffaqiyatli tugatdingiz.<br>
+        Sertifikat olish uchun ism va familyangizni kiriting.
+      </p>
+      <input id="cert-name" type="text" placeholder="Ism Familya (masalan: Hilola Abdullayeva)"
+        style="
+          width:100%;padding:12px 16px;
+          background:var(--bg2);border:1px solid var(--border);
+          border-radius:10px;color:var(--text);
+          font-family:'Nunito',sans-serif;font-size:14px;
+          outline:none;margin-bottom:16px;
+          transition:border-color 0.2s;
+        "
+        oninput="this.style.borderColor='var(--accent)'"
+      />
+      <div style="display:flex;gap:10px;justify-content:center;">
+        <button class="btn btn-ghost" onclick="document.getElementById('cert-modal').remove()">Keyinroq</button>
+        <button class="btn btn-primary" onclick="generateCertificate()">🎓 Sertifikat olish</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(modal);
+  setTimeout(() => document.getElementById('cert-name') && document.getElementById('cert-name').focus(), 100);
+}
+
+function generateCertificate() {
+  const nameInput = document.getElementById('cert-name');
+  const name = nameInput ? nameInput.value.trim() : '';
+  if (!name) {
+    nameInput && (nameInput.style.borderColor = 'var(--danger)');
+    nameInput && (nameInput.placeholder = 'Iltimos, ism familyangizni kiriting!');
+    return;
+  }
+
+  // Calculate average score across all 9 mavzus
+  const scores = mavzular.map(m => mavzuScores[m.id] || 0);
+  const avgScore = Math.round(scores.reduce((a, b) => a + b, 0) / 9);
+  const baho = avgScore >= 86 ? "A'LO" : avgScore >= 70 ? "YAXSHI" : avgScore >= 55 ? "QONIQARLI" : "QONIQARSIZ";
+  const bahoColor = avgScore >= 86 ? 'var(--success)' : avgScore >= 70 ? 'var(--accent)' : avgScore >= 55 ? 'var(--warning)' : 'var(--danger)';
+
+  const today = new Date();
+  const dateStr = today.toLocaleDateString('uz-UZ', { year:'numeric', month:'long', day:'numeric' });
+  const certNum = 'CERT-' + Date.now().toString(36).toUpperCase();
+
+  // Remove modal
+  const modal = document.getElementById('cert-modal');
+  if (modal) modal.remove();
+
+  // Create certificate page
+  const certPage = document.createElement('div');
+  certPage.id = 'cert-page';
+  certPage.style.cssText = `
+    position:fixed;inset:0;z-index:9998;
+    background:#0d1117;
+    display:flex;align-items:center;justify-content:center;
+    padding:20px;overflow-y:auto;
+  `;
+  certPage.innerHTML = `
+    <div style="max-width:760px;width:100%;text-align:center;">
+      <div id="cert-print" style="
+        background:linear-gradient(135deg,#0f1f3d 0%,#1a1040 50%,#0d2818 100%);
+        border:2px solid var(--accent);
+        border-radius:24px;
+        padding:52px 48px;
+        position:relative;
+        overflow:hidden;
+        box-shadow:0 0 60px rgba(79,142,247,0.2);
+      ">
+        <div style="position:absolute;top:-60px;right:-60px;width:220px;height:220px;
+          background:radial-gradient(circle,rgba(79,142,247,0.12) 0%,transparent 70%);border-radius:50%;"></div>
+        <div style="position:absolute;bottom:-60px;left:-60px;width:220px;height:220px;
+          background:radial-gradient(circle,rgba(124,92,252,0.1) 0%,transparent 70%);border-radius:50%;"></div>
+
+        <div style="display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:28px;">
+          <div style="width:54px;height:54px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+            border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;">📱</div>
+          <div style="text-align:left;">
+            <div style="font-size:13px;font-weight:800;color:var(--text);text-transform:uppercase;letter-spacing:0.5px;">
+              O'zbekiston Milliy Universiteti
+            </div>
+            <div style="font-size:11px;color:var(--text3);">Mirzo Ulug'bek nomidagi OʻzMU</div>
+          </div>
+        </div>
+
+        <div style="width:80px;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));
+          border-radius:2px;margin:0 auto 28px;"></div>
+
+        <div style="font-size:13px;font-weight:700;color:var(--text3);text-transform:uppercase;
+          letter-spacing:2px;margin-bottom:12px;">SERTIFIKAT</div>
+
+        <div style="font-size:13px;color:var(--text2);margin-bottom:8px;">Ushbu sertifikat</div>
+
+        <div style="
+          font-size:32px;font-weight:900;
+          background:linear-gradient(90deg,#fff 30%,var(--accent) 70%);
+          -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+          margin:8px 0 20px;line-height:1.2;
+          font-family:'Nunito',sans-serif;
+        ">${name}</div>
+
+        <div style="font-size:14px;color:var(--text2);line-height:1.8;margin-bottom:28px;max-width:500px;margin-left:auto;margin-right:auto;">
+          ga <strong style="color:var(--text)">Mobil Ilovalar Yaratish</strong> fanidan<br>
+          elektron o'quv qo'llanmaning barcha <strong style="color:var(--accent)">9 ta mavzusini</strong><br>
+          muvaffaqiyatli o'zlashtirganligi tasdiqlash uchun berildi.
+        </div>
+
+        <div style="display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:32px;">
+          <div style="text-align:center;">
+            <div style="font-size:22px;font-weight:900;font-family:'Space Mono',monospace;color:var(--success);">9/9</div>
+            <div style="font-size:11px;color:var(--text3);">Mavzular</div>
+          </div>
+          <div style="width:1px;background:var(--border);"></div>
+          <div style="text-align:center;">
+            <div style="font-size:22px;font-weight:900;font-family:'Space Mono',monospace;color:var(--accent);">${avgScore}%</div>
+            <div style="font-size:11px;color:var(--text3);">O'rtacha ball</div>
+          </div>
+          <div style="width:1px;background:var(--border);"></div>
+          <div style="text-align:center;">
+            <div style="font-size:22px;font-weight:900;font-family:'Space Mono',monospace;color:${bahoColor};">${baho}</div>
+            <div style="font-size:11px;color:var(--text3);">Baho</div>
+          </div>
+        </div>
+
+        <!-- Per-mavzu scores mini table -->
+        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px;margin-bottom:28px;">
+          <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;">Mavzular bo'yicha natijalar</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+            ${mavzular.map(m => {
+              const s = mavzuScores[m.id] || 0;
+              const c = s >= 86 ? '#10b981' : s >= 70 ? '#4f8ef7' : s >= 55 ? '#f59e0b' : '#ef4444';
+              return `<div style="text-align:center;padding:6px;">
+                <div style="font-size:10px;color:var(--text3);margin-bottom:2px;">Mavzu ${m.id}</div>
+                <div style="font-size:15px;font-weight:800;font-family:'Space Mono',monospace;color:${c};">${s}%</div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div style="width:80px;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));
+          border-radius:2px;margin:0 auto 24px;"></div>
+
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;">
+          <div style="text-align:left;">
+            <div style="font-size:12px;color:var(--text3);margin-bottom:4px;">Berilgan sana</div>
+            <div style="font-size:14px;font-weight:700;color:var(--text);">${dateStr}</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="width:60px;height:60px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+              border-radius:50%;display:flex;align-items:center;justify-content:center;
+              font-size:28px;margin:0 auto 4px;">🏆</div>
+            <div style="font-size:10px;color:var(--text3);">Sertifikat belgisi</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:12px;color:var(--text3);margin-bottom:4px;">Sertifikat raqami</div>
+            <div style="font-size:12px;font-weight:700;color:var(--accent);font-family:'Space Mono',monospace;">${certNum}</div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="printCertificate()">🖨️ Chop etish / Saqlash</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('cert-page').remove()">✕ Yopish</button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(certPage);
+}
+
+function printCertificate() {
+  const content = document.getElementById('cert-print').outerHTML;
+  const win = window.open('', '_blank');
+  win.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+      :root{--accent:#4f8ef7;--accent2:#7c5cfc;--text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;--border:#2d3748;--success:#10b981;}
+      body{margin:0;padding:20px;background:#0d1117;display:flex;align-items:center;justify-content:center;min-height:100vh;font-family:'Nunito',sans-serif;}
+      @media print{body{background:#fff;}@page{margin:0;}}
+    </style></head><body>${content}</body></html>`);
+  win.document.close();
+  setTimeout(() => win.print(), 800);
+}
+
+// ============================================================
+// MARK DONE
+// ============================================================
+function markDone(id, silent) {
+  if (!completedTopics.includes(id)) {
+    completedTopics.push(id);
+    localStorage.setItem('completed_topics', JSON.stringify(completedTopics));
+    updateProgress();
+    if (!silent) showToast(`Mavzu ${id} tugatildi ✓`, 'success');
+    if (checkAllDone()) {
+      setTimeout(() => showCertificatePrompt(), 800);
+    }
+  } else if (!silent) {
+    showToast(`Mavzu ${id} allaqachon bajarilgan!`, 'info');
+  }
+}
+
+// ============================================================
+// SIDEBAR
+// ============================================================
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function closeSidebar() {
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// ============================================================
+// SEARCH
+// ============================================================
+function handleSearch() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  if (!q) return;
+  const found = mavzular.find(m =>
+    m.nom.toLowerCase().includes(q) ||
+    m.qisqa.toLowerCase().includes(q)
+  );
+  if (found) {
+    showToast(`"${found.nom}" topildi`, 'info');
+    showMavzu(found.id);
+  }
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg, type='info') {
+  const t = document.createElement('div');
+  t.className = `toast ${type}`;
+  t.textContent = (type==='success' ? '✓ ' : 'ℹ ') + msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+</script>
+</body>
+</html>
